@@ -1825,6 +1825,154 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
 
 .cxb-chq { font-size:11px; font-weight:600; color:#ea580c; margin-top:3px; }
 .cxb-ic.chq:hover { background:#ea580c; border-color:#ea580c; }
+
+/* ══════════ BANCOS / CAIXAS — janela "Lançamentos do dia" (bkd-*) ══════════ */
+.cxb-tab tbody tr.clk { cursor:pointer; }
+.cxb-tab tbody tr.clk:hover td { background:#fff7ed; }
+.cxb-tab tbody tr.clk:hover .cxb-dia-n { background:#1c1917; color:#fff; }
+.cxb-tab .bk-lnk { cursor:pointer; border-radius:7px; padding:3px 7px; margin:-3px -7px; transition:background .12s; }
+.cxb-tab .bk-lnk:hover { background:rgba(28,25,23,.06); text-decoration:underline; text-underline-offset:3px; }
+.cxb-nlanc { font-size:10.5px; font-weight:700; color:#78716c; background:#f5f5f4; padding:2px 8px; border-radius:20px; white-space:nowrap; transition:.12s; }
+.cxb-tab tr.clk:hover .cxb-nlanc { background:#ea580c; color:#fff; }
+
+#modal-bk-dia { backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); background:rgba(28,25,23,.55); }
+#modal-bk-dia .bkd { width:1000px; max-width:96vw; height:min(860px, 92vh); background:#fff; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 80px rgba(15,23,42,.38); animation:bkdIn .22s ease; font-family:'Plus Jakarta Sans',sans-serif; }
+@keyframes bkdIn { from { opacity:0; transform:translateY(14px) scale(.985); } to { opacity:1; transform:none; } }
+
+.bkd-head { position:relative; background:linear-gradient(135deg,#1c1917 0%,#292524 55%,#3a2618 100%); color:#fff; padding:20px 22px 18px 24px; display:flex; align-items:center; gap:16px; flex-shrink:0; }
+.bkd-head::after { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg,#ea580c,#f97316 40%,transparent); }
+.bkd-date { width:60px; height:64px; border-radius:15px; background:linear-gradient(160deg,#f97316,#ea580c); display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 10px 24px rgba(234,88,12,.35); }
+.bkd-date b { font-family:'Sora',sans-serif; font-size:25px; font-weight:800; line-height:1; letter-spacing:-.5px; }
+.bkd-date span { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; opacity:.92; margin-top:4px; }
+.bkd-tit { flex:1; min-width:0; }
+.bkd-tit h3 { margin:0; font-family:'Sora',sans-serif; font-size:19px; font-weight:800; letter-spacing:-.3px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bkd-tit p { margin:6px 0 0; font-size:12px; color:#a8a29e; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.bkd-conta { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); padding:3px 11px 3px 4px; border-radius:20px; color:#f5f5f4; font-weight:700; font-size:12px; }
+.bkd-conta-ic { width:20px; height:20px; border-radius:6px; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; font-size:13px; background:rgba(255,255,255,.1); }
+.bkd-conta-ic img { width:20px !important; height:20px !important; border-radius:6px !important; }
+.bkd-nav { display:flex; gap:6px; align-items:center; }
+.bkd-sep { width:1px; height:26px; background:rgba(255,255,255,.14); margin:0 4px; }
+.bkd-hbtn { width:38px; height:38px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#fff; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:.15s; padding:0; }
+.bkd-hbtn:hover:not(:disabled) { background:#ea580c; border-color:#ea580c; }
+.bkd-hbtn:disabled { opacity:.28; cursor:default; }
+.bkd-hbtn svg { width:17px; height:17px; }
+
+.bkd-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-bottom:1px solid #ece9e5; background:#faf9f7; flex-shrink:0; }
+.bkd-kpi { padding:14px 22px; border-right:1px solid #ece9e5; min-width:0; }
+.bkd-kpi:last-child { border-right:none; }
+.bkd-kpi span { display:flex; align-items:center; gap:6px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:#a8a29e; }
+.bkd-kpi span i { width:7px; height:7px; border-radius:50%; background:var(--c,#a8a29e); }
+.bkd-kpi b { display:block; font-family:'DM Mono',monospace; font-size:18px; font-weight:600; margin-top:5px; color:var(--c,#1c1917); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bkd-kpi small { display:block; font-size:10.5px; color:#a8a29e; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bkd-kpi.fin { background:linear-gradient(135deg,#fff 0%,#fff7ed 100%); }
+
+.bkd-tools { display:flex; gap:10px; align-items:center; padding:14px 22px 12px; flex-wrap:wrap; flex-shrink:0; }
+.bkd-tools .cxb-seg button em { font-style:normal; font-size:10.5px; background:#e7e5e4; color:#57534e; border-radius:10px; padding:1px 7px; margin-left:6px; font-weight:800; }
+.bkd-tools .cxb-seg button.on em { background:#1c1917; color:#fff; }
+.bkd-tools .cxb-seg button:disabled { opacity:.4; cursor:default; }
+.bkd-busca { margin-left:auto; position:relative; }
+.bkd-busca input { height:38px; border:1px solid #e7e5e4; border-radius:10px; padding:0 12px 0 36px; font-size:13px; width:250px; max-width:100%; background:#fff; outline:none; font-family:inherit; transition:.15s; }
+.bkd-busca input:focus { border-color:#ea580c; box-shadow:0 0 0 3px rgba(234,88,12,.12); }
+.bkd-busca svg { position:absolute; left:12px; top:11px; width:16px; height:16px; color:#a8a29e; pointer-events:none; }
+
+.bkd-list { flex:1; overflow-y:auto; padding:2px 22px 12px; min-height:180px; }
+.bkd-grp { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:#a8a29e; margin:12px 2px 8px; display:flex; align-items:center; gap:10px; }
+.bkd-grp::after { content:''; flex:1; height:1px; background:#f0eeeb; }
+.bkd-grp b { font-family:'DM Mono',monospace; color:#78716c; font-weight:600; letter-spacing:0; }
+.bkd-row { position:relative; display:grid; grid-template-columns:42px minmax(0,1fr) auto 128px; gap:14px; align-items:center; padding:12px 14px; border:1px solid #f0eeeb; border-radius:14px; margin-bottom:8px; background:#fff; transition:border-color .15s, box-shadow .15s; }
+.bkd-row:hover, .bkd-row.ed { border-color:#fed7aa; box-shadow:0 8px 22px rgba(28,25,23,.06); }
+.bkd-row.ed { background:#fffcf9; }
+.bkd-row.saindo { opacity:.4; pointer-events:none; }
+.bkd-ico { width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.bkd-ico svg { width:19px; height:19px; }
+.bkd-ico.e { background:#dcfce7; color:#16a34a; }
+.bkd-ico.s { background:#fee2e2; color:#dc2626; }
+.bkd-ico.t { background:#dbeafe; color:#2563eb; }
+.bkd-ico.x { background:#f3e8ff; color:#9333ea; }
+.bkd-main { min-width:0; }
+.bkd-nome { font-weight:800; font-size:14px; color:#1c1917; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bkd-desc { font-size:12px; color:#78716c; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bkd-meta { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.bkd-tag { font-size:10.5px; font-weight:700; color:#57534e; background:#f5f5f4; padding:2px 8px; border-radius:6px; white-space:nowrap; max-width:220px; overflow:hidden; text-overflow:ellipsis; }
+.bkd-tag.e { background:#f0fdf4; color:#15803d; }
+.bkd-tag.s { background:#fef2f2; color:#b91c1c; }
+.bkd-tag.t { background:#eff6ff; color:#1d4ed8; }
+.bkd-tag.x { background:#faf5ff; color:#7e22ce; }
+.bkd-tag.c { background:#fff7ed; color:#c2410c; }
+.bkd-val { text-align:right; }
+.bkd-val b { display:block; font-family:'DM Mono',monospace; font-size:15px; font-weight:600; white-space:nowrap; }
+.bkd-val b.pos { color:#16a34a; } .bkd-val b.neg { color:#dc2626; } .bkd-val b.neu { color:#2563eb; }
+.bkd-val small { display:block; font-size:10.5px; color:#a8a29e; margin-top:3px; font-family:'DM Mono',monospace; white-space:nowrap; }
+.bkd-acts { display:flex; gap:5px; justify-content:flex-end; }
+.bkd-acts .cxb-ic { width:34px; height:34px; }
+.bkd-acts .cxb-ic.edit:hover { background:#ea580c; border-color:#ea580c; }
+.bkd-acts .cxb-ic.und:hover { background:#2563eb; border-color:#2563eb; }
+.bkd-acts .cxb-ic.on { background:#dc2626; border-color:#dc2626; color:#fff; }
+.bkd-lock { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:#a8a29e; background:#fafaf9; border:1px dashed #e7e5e4; padding:6px 10px; border-radius:9px; cursor:help; white-space:nowrap; }
+.bkd-lock svg { width:13px; height:13px; }
+.bkd-link { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:9px; border:1px solid #fed7aa; background:#fff7ed; color:#c2410c; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.bkd-link:hover { background:#ea580c; color:#fff; border-color:#ea580c; }
+
+.bkd-menu { position:absolute; right:12px; top:calc(100% - 4px); z-index:6; background:#fff; border:1px solid #e7e5e4; border-radius:14px; box-shadow:0 18px 40px rgba(28,25,23,.16); padding:6px; width:290px; animation:bkdIn .15s ease; }
+.bkd-menu button { display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; padding:10px 11px; border-radius:10px; border:none; background:none; cursor:pointer; font-family:inherit; }
+.bkd-menu button:hover { background:#fef2f2; }
+.bkd-menu button svg { width:16px; height:16px; color:#dc2626; flex-shrink:0; margin-top:1px; }
+.bkd-menu button b { display:block; font-size:12.5px; color:#1c1917; }
+.bkd-menu button small { display:block; font-size:11px; color:#a8a29e; margin-top:2px; font-weight:500; line-height:1.35; }
+
+.bkd-edit { grid-column:1 / -1; display:grid; grid-template-columns:150px 150px minmax(0,1fr) minmax(0,1fr); gap:10px 12px; padding:14px; background:#faf9f7; border:1px solid #f0eeeb; border-radius:12px; margin-top:2px; }
+.bkd-edit label { display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#a8a29e; margin-bottom:5px; }
+.bkd-edit input, .bkd-edit select { width:100%; height:38px; border:1px solid #e7e5e4; border-radius:9px; padding:0 10px; font-size:13px; background:#fff; font-family:inherit; box-sizing:border-box; outline:none; }
+.bkd-edit input:focus, .bkd-edit select:focus { border-color:#ea580c; box-shadow:0 0 0 3px rgba(234,88,12,.12); }
+.bkd-edit input[type=number] { font-family:'DM Mono',monospace; }
+.bkd-edit .full { grid-column:1 / -1; }
+.bkd-edit-acts { grid-column:1 / -1; display:flex; justify-content:flex-end; gap:8px; }
+.bkd-btn { height:36px; padding:0 16px; border-radius:9px; font-weight:700; font-size:12.5px; cursor:pointer; font-family:inherit; border:1px solid #e7e5e4; background:#fff; color:#1c1917; }
+.bkd-btn:hover { border-color:#1c1917; }
+.bkd-btn.pri { background:#ea580c; border-color:#ea580c; color:#fff; }
+.bkd-btn.pri:hover { background:#c2410c; border-color:#c2410c; }
+.bkd-btn:disabled { opacity:.6; cursor:wait; }
+
+.bkd-vazio { text-align:center; padding:54px 20px; color:#78716c; }
+.bkd-vazio div { width:56px; height:56px; border-radius:16px; background:#f5f5f4; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:26px; }
+.bkd-vazio b { display:block; color:#1c1917; font-size:14px; margin-bottom:4px; }
+.bkd-vazio span { font-size:12.5px; }
+
+.bkd-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 22px; border-top:1px solid #ece9e5; background:#faf9f7; flex-wrap:wrap; flex-shrink:0; }
+.bkd-eq { font-size:12px; color:#78716c; font-family:'DM Mono',monospace; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.bkd-eq b { color:#1c1917; font-weight:600; }
+.bkd-hint { font-size:11px; color:#a8a29e; display:flex; gap:10px; align-items:center; }
+.bkd-hint kbd { font-family:'DM Mono',monospace; font-size:10px; background:#fff; border:1px solid #e7e5e4; border-bottom-width:2px; border-radius:5px; padding:1px 6px; color:#57534e; }
+
+body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, body:has(#modal-bk-dia.open) #mobile-quickbar { display:none !important; }
+@media (max-width:820px) {
+  #modal-bk-dia .bkd { height:94vh; max-width:98vw; border-radius:18px; }
+  .bkd-head { flex-wrap:wrap; padding:16px 16px 14px; gap:12px; }
+  .bkd-date { width:52px; height:56px; }
+  .bkd-date b { font-size:21px; }
+  .bkd-tit { flex:1 1 calc(100% - 70px); }
+  .bkd-nav { position:absolute; top:14px; right:14px; }
+  .bkd-tit { padding-right:120px; }
+  .bkd-hbtn { width:34px; height:34px; }
+  .bkd-tools { padding:12px 14px 10px; }
+  .bkd-tools .cxb-seg { max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .bkd-tools .cxb-seg::-webkit-scrollbar { display:none; }
+  .bkd-list { padding:2px 14px 10px; }
+  .bkd-kpi { padding:11px 14px; }
+  .bkd-kpi b { font-size:15px; }
+  .bkd-foot { padding:10px 14px; }
+  .bkd-eq { font-size:11px; }
+  .bkd-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bkd-kpi:nth-child(2) { border-right:none; }
+  .bkd-kpi:nth-child(-n+2) { border-bottom:1px solid #ece9e5; }
+  .bkd-row { grid-template-columns:42px minmax(0,1fr) auto; }
+  .bkd-acts { grid-column:2 / -1; justify-content:flex-start; }
+  .bkd-edit { grid-template-columns:1fr 1fr; }
+  .bkd-busca { margin-left:0; width:100%; } .bkd-busca input { width:100%; }
+  .bkd-hint { display:none; }
+  .bkd-tit h3 { font-size:15px; white-space:normal; }
+  .bkd-tit p { gap:6px; }
+}
 </style>
 </head>
 <body>
@@ -3275,7 +3423,7 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
         <div class="cxb-fluxo-head">
           <div>
             <div class="cxb-sec-tit" style="margin-bottom:2px">Fluxo de caixa diário</div>
-            <div class="cxb-sec-sub">Entradas e saídas efetivamente pagas/recebidas, dia a dia</div>
+            <div class="cxb-sec-sub">Entradas e saídas efetivamente pagas/recebidas, dia a dia · clique em um dia para ver, editar ou excluir os lançamentos</div>
           </div>
           <div id="fb-logo-destaque" class="fb-logo-destaque" style="display:none"></div>
         </div>
@@ -5074,6 +5222,46 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
   </div>
 </div>
 
+<!-- ══ MODAL LANÇAMENTOS DO DIA — Bancos / Caixas (Fluxo de caixa diário) ══ -->
+<div class="modal-overlay" id="modal-bk-dia" onmousedown="if(event.target===this) bkFecharDia()">
+  <div class="bkd" role="dialog" aria-modal="true" aria-labelledby="bkd-titulo">
+    <div class="bkd-head">
+      <div class="bkd-date" id="bkd-date"><b>--</b><span>---</span></div>
+      <div class="bkd-tit">
+        <h3 id="bkd-titulo">Lançamentos do dia</h3>
+        <p id="bkd-sub"></p>
+      </div>
+      <div class="bkd-nav">
+        <button type="button" class="bkd-hbtn" id="bkd-prev" onclick="bkDiaNavegar(-1)" title="Dia anterior com movimento (←)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="bkd-hbtn" id="bkd-next" onclick="bkDiaNavegar(1)" title="Próximo dia com movimento (→)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <span class="bkd-sep"></span>
+        <button type="button" class="bkd-hbtn" onclick="bkFecharDia()" title="Fechar (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="bkd-kpis" id="bkd-kpis"></div>
+    <div class="bkd-tools">
+      <div class="cxb-seg" id="bkd-filtro"></div>
+      <div class="bkd-busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="bkd-busca" type="text" autocomplete="off" placeholder="Buscar fornecedor, cliente, NF…" oninput="bkDiaBuscar(this.value)" />
+      </div>
+    </div>
+    <div class="bkd-list" id="bkd-list"></div>
+    <div class="bkd-foot">
+      <div class="bkd-eq" id="bkd-eq"></div>
+      <div class="bkd-hint"><span><kbd>←</kbd> <kbd>→</kbd> navegar dias</span><span><kbd>Esc</kbd> fechar</span>
+        <button type="button" class="bkd-btn" onclick="bkFecharDia()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: Nova Transferência -->
       <div class="modal-overlay" id="modal-transferencia">
         <div class="modal">
@@ -6338,7 +6526,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenuMo
 window.addEventListener('resize', () => { if (!ehMobile()) fecharMenuMobile(); });
 
 function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  // Janela de lançamentos do dia (Bancos): ao fechar a edição/exclusão aberta
+  // a partir dela — salvando ou cancelando — volta para a lista do dia.
+  if (id !== 'modal-bk-dia' && typeof _bkDiaAtivo !== 'undefined' && _bkDiaAtivo) {
+    setTimeout(() => {
+      if (_bkDiaAtivo && _bkDia && !document.querySelector('.modal-overlay.open') && paginaVisivel('bancos')) bkReabrirDia();
+    }, 0);
+  }
+}
 
 function abrirModalLanc() {
   populateFornSelects();
@@ -15525,6 +15722,11 @@ function _aposEditarLancamento(id) {
   // Fluxo de Caixa Diário / Futuro: redesenha a tela e reabre o detalhe do
   // dia de onde o usuário saiu, já com o valor atualizado.
   if (typeof _fdRerenderOrigem === 'function') _fdRerenderOrigem();
+  // Bancos / Caixas: reabre a janela de lançamentos do dia de onde o usuário saiu.
+  if (typeof _bkDiaVoltar !== 'undefined' && _bkDiaVoltar === id && _bkDia) {
+    _bkDiaVoltar = null;
+    if (paginaVisivel('bancos')) bkReabrirDia();
+  }
   if (typeof _fdDrillVoltar !== 'undefined' && _fdDrillVoltar === id && _fdDrillCtx) {
     const telaOrigem = _fdDrillCtx.origem === 'futuro' ? 'fluxo-futuro' : 'fluxo-diario';
     _fdDrillVoltar = null;
@@ -16621,7 +16823,8 @@ function renderFluxoBancoDiario() {
     const d = parseInt(parts[2]);
     if (!porDia[d]) return;
     if (bancoIds.includes(t.origem)) { porDia[d].saida += (t.valor || 0); porDia[d].n++; }
-    if (bancoIds.includes(t.destino)) { porDia[d].entrada += (t.valor || 0); porDia[d].n++; }
+    // Transferência entre duas contas do filtro é UM lançamento só (aparece uma vez na janela do dia)
+    if (bancoIds.includes(t.destino)) { porDia[d].entrada += (t.valor || 0); if (!bancoIds.includes(t.origem)) porDia[d].n++; }
   });
   (db.conta_terceiros || []).forEach(e => {
     if (!e.caixa || !e.data || !bancoIds.includes(e.banco)) return;
@@ -16653,11 +16856,12 @@ function renderFluxoBancoDiario() {
     const dow = new Date(ano, mes - 1, d).getDay();
     const isToday = dateStr === todayStr;
     const cls = [isToday ? 'hoje' : '', futuro ? 'fut' : '', (dow === 0 || dow === 6) ? 'fds' : ''].filter(Boolean).join(' ');
-    const diaHtml = `<span class="cxb-dia"><span class="cxb-dia-n">${String(d).padStart(2, '0')}</span><span class="cxb-dia-w">${semana[dow]}</span>${isToday ? '<span class="cxb-hoje-tag">HOJE</span>' : ''}${n ? `<span style="font-size:11px;color:#a8a29e">${n} lanç.</span>` : ''}</span>`;
-    linhas.push(`<tr class="${cls}">
+    const diaHtml = `<span class="cxb-dia"><span class="cxb-dia-n">${String(d).padStart(2, '0')}</span><span class="cxb-dia-w">${semana[dow]}</span>${isToday ? '<span class="cxb-hoje-tag">HOJE</span>' : ''}${n ? `<span class="cxb-nlanc">${n} lanç.</span>` : ''}</span>`;
+    const clk = n > 0;
+    linhas.push(`<tr class="${cls}${clk ? ' clk' : ''}"${clk ? ` onclick="bkAbrirDia('${dateStr}')" title="Ver, editar ou excluir os lançamentos do dia ${String(d).padStart(2, '0')}"` : ''}>
       <td>${diaHtml}</td>
-      <td>${entrada > 0.005 ? `<span class="pos">+ ${fmtBRL(entrada)}</span>` : '<span class="z">—</span>'}</td>
-      <td>${saida > 0.005 ? `<span class="neg">− ${fmtBRL(saida)}</span>` : '<span class="z">—</span>'}</td>
+      <td>${entrada > 0.005 ? `<span class="pos bk-lnk" onclick="event.stopPropagation();bkAbrirDia('${dateStr}','E')" title="Ver só as entradas do dia">+ ${fmtBRL(entrada)}</span>` : '<span class="z">—</span>'}</td>
+      <td>${saida > 0.005 ? `<span class="neg bk-lnk" onclick="event.stopPropagation();bkAbrirDia('${dateStr}','S')" title="Ver só as saídas do dia">− ${fmtBRL(saida)}</span>` : '<span class="z">—</span>'}</td>
       <td>${Math.abs(entrada - saida) > 0.005 ? `<span class="${entrada - saida >= 0 ? 'pos' : 'neg'}">${bkSinal(entrada - saida)}</span>` : '<span class="z">—</span>'}</td>
       <td class="saldo ${futuro ? '' : (saldoAcum >= 0 ? '' : 'neg')}">${fmtBRL(saldoAcum)}</td>
     </tr>`);
@@ -16688,6 +16892,534 @@ function renderFluxoBancoDiario() {
   if (charts['fb-chart']) { try { charts['fb-chart'].destroy(); } catch (e) {} delete charts['fb-chart']; }
 }
 
+
+// ══════════════════════════════════════════════════════════════════
+// BANCOS / CAIXAS — janela "Lançamentos do dia"
+// ------------------------------------------------------------------
+// Abre ao clicar em um dia (ou em Entradas/Saídas) do Fluxo de caixa
+// diário da tela Bancos. Usa exatamente os mesmos critérios da tabela
+// (parcelas pagas/recebidas, transferências e movimentos com terceiros
+// que mexem no caixa), então o que aparece aqui sempre bate com o número
+// clicado. Permite editar, estornar e excluir sem sair da tela.
+// ══════════════════════════════════════════════════════════════════
+let _bkDia = null;        // { data, filtro, busca, bancoSel, edit, menu }
+let _bkDiaAtivo = false;  // true enquanto uma ação disparada daqui está em andamento
+let _bkDiaVoltar = null;  // id do lançamento aberto para edição a partir daqui
+
+const _BKD_IC = {
+  e: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="7" x2="7" y2="17"/><polyline points="17 17 7 17 7 7"/></svg>',
+  s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+  t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  und: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>'
+};
+
+// Saldo das contas ao final do dia anterior a `dataStr` (mesma regra da tabela).
+function _bkSaldoAntesDe(bancoIds, dataStr) {
+  let s = db.bancos.filter(b => bancoIds.includes(b.id)).reduce((t, b) => t + (b.saldo_inicial || 0)
+    + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0), 0);
+  getParcelas(true).forEach(p => { if (bancoIds.includes(p.banco) && p.dtpago && p.dtpago < dataStr) s -= (p.valParc || 0); });
+  getParcelasReceber(true).forEach(p => { if (bancoIds.includes(p.banco) && p.dtrecebido && p.dtrecebido < dataStr) s += (p.valParc || 0); });
+  (db.transferencias || []).forEach(t => {
+    if (!t.data || t.data >= dataStr) return;
+    if (bancoIds.includes(t.origem)) s -= (t.valor || 0);
+    if (bancoIds.includes(t.destino)) s += (t.valor || 0);
+  });
+  (db.conta_terceiros || []).forEach(e => {
+    if (e.caixa && e.data && e.data < dataStr && bancoIds.includes(e.banco)) s += (Number(e.caixa) || 0);
+  });
+  return s;
+}
+
+// Datas (ordenadas) em que as contas tiveram algum movimento — usado nas setas.
+function _bkDatasComMov(bancoIds) {
+  const set = new Set();
+  getParcelas(true).forEach(p => { if (p.dtpago && bancoIds.includes(p.banco)) set.add(p.dtpago); });
+  getParcelasReceber(true).forEach(p => { if (p.dtrecebido && bancoIds.includes(p.banco)) set.add(p.dtrecebido); });
+  (db.transferencias || []).forEach(t => { if (t.data && (bancoIds.includes(t.origem) || bancoIds.includes(t.destino))) set.add(t.data); });
+  (db.conta_terceiros || []).forEach(e => { if (e.caixa && e.data && bancoIds.includes(e.banco)) set.add(e.data); });
+  return [...set].sort();
+}
+
+function _bkTransfVinculo(id) {
+  if ((db.cheques || []).some(q => q.transf_id === id)) return 'cheque';
+  if ((db.composicoes || []).some(c => (c.transf_ids || []).includes(id))) return 'composição de pagamento';
+  return '';
+}
+
+// Lançamentos efetivados no dia para as contas escolhidas.
+function _bkDiaItens(dataStr, bancoIds) {
+  const itens = [];
+  const variasContas = bancoIds.length > 1;
+  getParcelas(true).forEach(p => {
+    if (!bancoIds.includes(p.banco) || p.dtpago !== dataStr) return;
+    const l = db.lancamentos.find(x => x.id === p.lancId) || {};
+    itens.push({
+      k: 'pagar', key: `P:${p.lancId}:${p.parcIdx}`, id: p.lancId, parc: p.parcIdx, totalParc: p.totalParc,
+      entrada: 0, saida: p.valParc || 0, banco: p.banco,
+      nome: getFornNome(p.forn) || '—', desc: l.obs || '',
+      tags: [
+        { t: 'Pagamento', c: 's' },
+        p.totalParc > 1 ? { t: `Parcela ${p.parcIdx}/${p.totalParc}` } : null,
+        p.prod ? { t: getProdNome(p.prod) } : null,
+        p.catId ? { t: getDreCatNome(p.catId) } : null,
+        p.nf ? { t: 'NF ' + p.nf } : null,
+        p.tipoPag ? { t: p.tipoPag } : null,
+        p.cartaoFatura ? { t: 'Fatura de cartão', c: 'c' } : null,
+        variasContas ? { t: getBancoNome(p.banco), c: 'c' } : null
+      ].filter(Boolean),
+      cartaoChave: p.cartaoFatura || ''
+    });
+  });
+  getParcelasReceber(true).forEach(p => {
+    if (!bancoIds.includes(p.banco) || p.dtrecebido !== dataStr) return;
+    const l = db.lancreceber.find(x => x.id === p.lancId) || {};
+    itens.push({
+      k: 'receber', key: `R:${p.lancId}:${p.parcIdx}`, id: p.lancId, parc: p.parcIdx, totalParc: p.totalParc,
+      entrada: p.valParc || 0, saida: 0, banco: p.banco,
+      nome: getClienteNome(p.cliente) || '—', desc: l.obs || '',
+      tags: [
+        { t: 'Recebimento', c: 'e' },
+        p.totalParc > 1 ? { t: `Parcela ${p.parcIdx}/${p.totalParc}` } : null,
+        p.prod ? { t: getProdVendaNome(p.prod) } : null,
+        p.catId ? { t: getDreCatNome(p.catId) } : null,
+        p.nf ? { t: 'NF ' + p.nf } : null,
+        p.tipoPag ? { t: p.tipoPag } : null,
+        variasContas ? { t: getBancoNome(p.banco), c: 'c' } : null
+      ].filter(Boolean)
+    });
+  });
+  (db.transferencias || []).forEach(t => {
+    if (t.data !== dataStr) return;
+    const sai = bancoIds.includes(t.origem), ent = bancoIds.includes(t.destino);
+    if (!sai && !ent) return;
+    const interna = sai && ent;
+    itens.push({
+      k: 'transf', key: `T:${t.id}`, id: t.id, entrada: ent ? (t.valor || 0) : 0, saida: sai ? (t.valor || 0) : 0,
+      banco: sai ? t.origem : t.destino,
+      nome: interna ? 'Transferência entre contas' : (sai ? 'Transferência enviada' : 'Transferência recebida'),
+      desc: `${getBancoNome(t.origem)}  →  ${getBancoNome(t.destino)}`,
+      tags: [{ t: interna ? 'Entre contas próprias' : (sai ? 'Saída' : 'Entrada'), c: 't' }, t.obs ? { t: t.obs } : null].filter(Boolean),
+      vinculo: _bkTransfVinculo(t.id)
+    });
+  });
+  (db.conta_terceiros || []).forEach(e => {
+    if (!e.caixa || e.data !== dataStr || !bancoIds.includes(e.banco)) return;
+    const v = Number(e.caixa) || 0;
+    const tp = e.tipo === 'fornecedor' ? 'Fornecedor' : 'Cliente';
+    itens.push({
+      k: 'terc', key: `X:${e.id}`, id: e.id, entrada: v > 0 ? v : 0, saida: v < 0 ? -v : 0, banco: e.banco,
+      nome: (typeof _nomePessoa === 'function' ? _nomePessoa(e.tipo, e.pessoa) : '') || tp,
+      desc: e.descricao || '',
+      tags: [
+        { t: `Saldo com ${tp.toLowerCase()}`, c: 'x' },
+        (typeof _TERC_ORIGEM !== 'undefined' && _TERC_ORIGEM[e.origem]) ? { t: _TERC_ORIGEM[e.origem] } : null,
+        variasContas ? { t: getBancoNome(e.banco), c: 'c' } : null
+      ].filter(Boolean),
+      podeExcluir: ['devolucao', 'recebimento'].includes(e.origem) && !e.comp_id && !e.cheque_id
+    });
+  });
+  // Entradas primeiro (maior → menor), depois movimentos neutros, depois saídas.
+  const grupo = it => { const n = it.entrada - it.saida; return n > 0.005 ? 0 : (n < -0.005 ? 2 : 1); };
+  return itens.sort((a, b) => grupo(a) - grupo(b) || (Math.max(b.entrada, b.saida) - Math.max(a.entrada, a.saida)));
+}
+
+function bkAbrirDia(dataStr, filtro) {
+  const bancoEl = document.getElementById('fb-banco');
+  const mesmoDia = _bkDia && _bkDia.data === dataStr;
+  _bkDia = {
+    data: dataStr,
+    filtro: filtro || 'todos',
+    busca: '',
+    bancoSel: bancoEl ? bancoEl.value : (_bkDia ? _bkDia.bancoSel : ''),
+    edit: null, menu: null
+  };
+  _bkDiaAtivo = false;
+  const busca = document.getElementById('bkd-busca');
+  if (busca) busca.value = '';
+  _bkDiaRender();
+  openModal('modal-bk-dia');
+  const lista = document.getElementById('bkd-list');
+  if (lista && !mesmoDia) lista.scrollTop = 0;
+}
+
+// Reabre/redesenha mantendo filtro, busca e posição da lista.
+function bkReabrirDia() {
+  if (!_bkDia) return;
+  _bkDiaAtivo = false;
+  _bkDia.menu = null;
+  const lista = document.getElementById('bkd-list');
+  const topo = lista ? lista.scrollTop : 0;
+  _bkDiaRender();
+  openModal('modal-bk-dia');
+  const lista2 = document.getElementById('bkd-list');
+  if (lista2) lista2.scrollTop = topo;
+}
+
+function bkFecharDia() {
+  closeModal('modal-bk-dia');
+  _bkDia = null;
+  _bkDiaAtivo = false;
+}
+
+function bkDiaFiltro(f) {
+  if (!_bkDia) return;
+  _bkDia.filtro = f; _bkDia.menu = null;
+  _bkDiaRender(true);
+}
+function bkDiaBuscar(txt) {
+  if (!_bkDia) return;
+  _bkDia.busca = txt || ''; _bkDia.menu = null;
+  _bkDiaRender(true);
+}
+
+function bkDiaNavegar(delta) {
+  if (!_bkDia) return;
+  const ids = _bkDia.bancoSel ? [_bkDia.bancoSel] : db.bancos.map(b => b.id);
+  const datas = _bkDatasComMov(ids);
+  const alvo = delta < 0 ? datas.filter(d => d < _bkDia.data).pop() : datas.find(d => d > _bkDia.data);
+  if (!alvo) return;
+  _bkDia.data = alvo; _bkDia.edit = null; _bkDia.menu = null;
+  _bkDiaRender();
+  const lista = document.getElementById('bkd-list');
+  if (lista) lista.scrollTop = 0;
+}
+
+function _bkDiaRender(soLista) {
+  if (!_bkDia) return;
+  const { data } = _bkDia;
+  const ids = _bkDia.bancoSel ? [_bkDia.bancoSel] : db.bancos.map(b => b.id);
+  const todos = _bkDiaItens(data, ids);
+  const saldoAnt = _bkSaldoAntesDe(ids, data);
+  const totE = todos.reduce((s, i) => s + i.entrada, 0);
+  const totS = todos.reduce((s, i) => s + i.saida, 0);
+  const saldoFim = saldoAnt + totE - totS;
+
+  if (!soLista) {
+    const dt = new Date(data + 'T00:00:00');
+    const semana = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+    const mesesN = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const mesesC = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    document.getElementById('bkd-date').innerHTML = `<b>${String(dt.getDate()).padStart(2, '0')}</b><span>${mesesC[dt.getMonth()]} ${String(dt.getFullYear()).slice(2)}</span>`;
+    const hoje = data === today() ? ' <span style="font-size:10px;background:#ea580c;color:#fff;padding:2px 8px;border-radius:20px;vertical-align:middle;letter-spacing:.5px">HOJE</span>' : '';
+    document.getElementById('bkd-titulo').innerHTML = `${semana[dt.getDay()]}, ${dt.getDate()} de ${mesesN[dt.getMonth()]} de ${dt.getFullYear()}${hoje}`;
+
+    const b = _bkDia.bancoSel ? db.bancos.find(x => x.id === _bkDia.bancoSel) : null;
+    let contaHtml;
+    if (b) {
+      const ic = bancoIconeHtml(b, 20);
+      contaHtml = `<span class="bkd-conta"><span class="bkd-conta-ic">${ic}</span>${_bkEsc(b.nome)}</span>`;
+    } else {
+      contaHtml = `<span class="bkd-conta"><span class="bkd-conta-ic">🏦</span>Todas as contas</span>`;
+    }
+    document.getElementById('bkd-sub').innerHTML = `${contaHtml}<span>${todos.length} lançamento${todos.length === 1 ? '' : 's'} efetivado${todos.length === 1 ? '' : 's'}</span>`;
+
+    const kpi = (lbl, val, sub, cor, cls) => `<div class="bkd-kpi ${cls || ''}" style="--c:${cor}"><span><i></i>${lbl}</span><b>${val}</b><small>${sub}</small></div>`;
+    const nE = todos.filter(i => i.entrada > 0.005).length, nS = todos.filter(i => i.saida > 0.005).length;
+    document.getElementById('bkd-kpis').innerHTML =
+      kpi('Saldo anterior', fmtBRL(saldoAnt), 'final do dia anterior', saldoAnt < 0 ? '#dc2626' : '#44403c') +
+      kpi('Entradas', '+ ' + fmtBRL(totE), `${nE} lançamento${nE === 1 ? '' : 's'}`, '#16a34a') +
+      kpi('Saídas', '− ' + fmtBRL(totS), `${nS} lançamento${nS === 1 ? '' : 's'}`, '#dc2626') +
+      kpi('Saldo final do dia', fmtBRL(saldoFim), `resultado ${bkSinal(totE - totS)}`, saldoFim < 0 ? '#dc2626' : '#ea580c', 'fin');
+
+    document.getElementById('bkd-eq').innerHTML =
+      `<span>${fmtBRL(saldoAnt)}</span><span style="color:#16a34a">+ ${fmtBRL(totE)}</span><span style="color:#dc2626">− ${fmtBRL(totS)}</span><span>=</span><b>${fmtBRL(saldoFim)}</b>`;
+
+    const datas = _bkDatasComMov(ids);
+    document.getElementById('bkd-prev').disabled = !datas.some(d => d < data);
+    document.getElementById('bkd-next').disabled = !datas.some(d => d > data);
+  }
+
+  // Filtros (com contagem)
+  const cont = {
+    todos: todos.length,
+    E: todos.filter(i => i.entrada > 0.005).length,
+    S: todos.filter(i => i.saida > 0.005).length,
+    T: todos.filter(i => i.k === 'transf').length
+  };
+  const segs = [['todos', 'Todos'], ['E', 'Entradas'], ['S', 'Saídas'], ['T', 'Transferências']];
+  document.getElementById('bkd-filtro').innerHTML = segs.map(([k, l]) =>
+    `<button type="button" class="${_bkDia.filtro === k ? 'on' : ''}" ${!cont[k] && k !== 'todos' && _bkDia.filtro !== k ? 'disabled' : ''} onclick="bkDiaFiltro('${k}')">${l}<em>${cont[k]}</em></button>`).join('');
+
+  // Saldo após cada lançamento — calculado sobre a lista completa do dia.
+  let corrente = saldoAnt;
+  todos.forEach(it => { corrente += it.entrada - it.saida; it.saldoApos = corrente; });
+
+  let itens = todos;
+  if (_bkDia.filtro === 'E') itens = itens.filter(i => i.entrada > 0.005);
+  if (_bkDia.filtro === 'S') itens = itens.filter(i => i.saida > 0.005);
+  if (_bkDia.filtro === 'T') itens = itens.filter(i => i.k === 'transf');
+  const q = (typeof normText === 'function' ? normText(_bkDia.busca) : _bkDia.busca.toLowerCase()).trim();
+  if (q) {
+    itens = itens.filter(i => {
+      const txt = [i.nome, i.desc, ...i.tags.map(t => t.t), fmtBRL(Math.max(i.entrada, i.saida))].join(' ');
+      return (typeof normText === 'function' ? normText(txt) : txt.toLowerCase()).includes(q);
+    });
+  }
+
+  const lista = document.getElementById('bkd-list');
+  if (!todos.length) {
+    lista.innerHTML = `<div class="bkd-vazio"><div>📭</div><b>Nenhum lançamento neste dia</b><span>Não houve pagamento, recebimento ou transferência efetivados nesta data.</span></div>`;
+    return;
+  }
+  if (!itens.length) {
+    lista.innerHTML = `<div class="bkd-vazio"><div>🔎</div><b>Nada encontrado</b><span>Nenhum lançamento corresponde ao filtro${q ? ' e à busca' : ''}.</span></div>`;
+    return;
+  }
+
+  // Agrupa visualmente: Entradas / Transferências entre contas / Saídas
+  const grupos = [
+    { tit: 'Entradas', lst: itens.filter(i => i.entrada - i.saida > 0.005) },
+    { tit: 'Entre contas próprias', lst: itens.filter(i => Math.abs(i.entrada - i.saida) <= 0.005) },
+    { tit: 'Saídas', lst: itens.filter(i => i.entrada - i.saida < -0.005) }
+  ].filter(g => g.lst.length);
+  lista.innerHTML = grupos.map(g => {
+    const tot = g.lst.reduce((s, i) => s + Math.max(i.entrada, i.saida), 0);
+    return `<div class="bkd-grp">${g.tit} · ${g.lst.length} <b>${fmtBRL(tot)}</b></div>` + g.lst.map(_bkDiaLinhaHtml).join('');
+  }).join('');
+
+  if (_bkDia.edit) {
+    const v = document.getElementById('bkd-tf-valor');
+    if (v && document.activeElement !== v && !soLista) setTimeout(() => v.focus(), 30);
+  }
+}
+
+function _bkDiaLinhaHtml(it) {
+  const liq = it.entrada - it.saida;
+  const tipoIc = it.k === 'transf' ? 't' : it.k === 'terc' ? 'x' : (liq >= 0 ? 'e' : 's');
+  let valHtml;
+  if (Math.abs(liq) <= 0.005) valHtml = `<b class="neu">⇄ ${fmtBRL(it.entrada)}</b>`;
+  else valHtml = `<b class="${liq > 0 ? 'pos' : 'neg'}">${liq > 0 ? '+ ' : '− '}${fmtBRL(Math.abs(liq))}</b>`;
+  const editando = _bkDia.edit === it.key;
+  const tags = it.tags.map(t => `<span class="bkd-tag ${t.c || ''}" title="${_bkEsc(t.t)}">${_bkEsc(t.t)}</span>`).join('');
+
+  return `<div class="bkd-row ${editando ? 'ed' : ''}" data-key="${it.key}">
+    <div class="bkd-ico ${tipoIc}">${_BKD_IC[tipoIc]}</div>
+    <div class="bkd-main">
+      <div class="bkd-nome" title="${_bkEsc(it.nome)}">${_bkEsc(it.nome)}</div>
+      ${it.desc ? `<div class="bkd-desc" title="${_bkEsc(it.desc)}">${_bkEsc(it.desc)}</div>` : ''}
+      <div class="bkd-meta">${tags}</div>
+    </div>
+    <div class="bkd-val">${valHtml}<small>saldo ${fmtBRL(it.saldoApos)}</small></div>
+    <div class="bkd-acts">${_bkDiaAcoesHtml(it)}</div>
+    ${_bkDia.menu === it.key ? _bkDiaMenuExcluirHtml(it) : ''}
+    ${editando ? _bkDiaEditTransfHtml(it) : ''}
+  </div>`;
+}
+
+function _bkDiaAcoesHtml(it) {
+  const btn = (cls, ic, tit, fn, extra) => `<button type="button" class="cxb-ic ${cls}" title="${tit}" onclick="event.stopPropagation();${fn}" ${extra || ''}>${_BKD_IC[ic]}</button>`;
+  const lock = txt => `<span class="bkd-lock" title="${_bkEsc(txt)}">${_BKD_IC.lock} Automático</span>`;
+
+  if (it.k === 'pagar' || it.k === 'receber') {
+    if (it.cartaoChave) return `<button type="button" class="bkd-link" onclick="bkDiaVerFatura('${it.cartaoChave}')">${_BKD_IC.card.replace('<svg', '<svg width="14" height="14"')} Ver fatura</button>`;
+    const acao = it.k === 'pagar' ? 'pagamento' : 'recebimento';
+    const multi = it.totalParc > 1;
+    return btn('edit', 'edit', 'Editar lançamento', `bkDiaEditar('${it.k}','${it.id}')`)
+      + btn('und', 'und', `Estornar ${acao} (volta para ${it.k === 'pagar' ? 'A Pagar' : 'A Receber'})`, `bkDiaEstornar('${it.k}','${it.id}',${it.parc || 1})`)
+      + btn('del' + (_bkDia.menu === it.key ? ' on' : ''), 'del', multi ? 'Excluir…' : 'Excluir lançamento',
+        multi ? `bkDiaMenu('${it.key}')` : `bkDiaExcluir('${it.k}','${it.id}')`, 'data-bkmenu="1"');
+  }
+  if (it.k === 'transf') {
+    if (it.vinculo) return lock(`Gerada automaticamente por ${it.vinculo}. Para alterar, desfaça pela origem (tela de cheques / composição).`);
+    return btn('edit' + (_bkDia.edit === it.key ? ' on' : ''), 'edit', 'Editar transferência', `bkDiaEditarTransf('${it.key}')`)
+      + btn('del', 'del', 'Excluir transferência', `bkDiaExcluirTransf('${it.id}')`);
+  }
+  if (it.k === 'terc') {
+    if (!it.podeExcluir) return lock('Movimento gerado automaticamente (cheque / composição). Altere pela origem.');
+    return btn('del', 'del', 'Excluir movimento', `bkDiaExcluirTerc('${it.id}')`);
+  }
+  return '';
+}
+
+function _bkDiaMenuExcluirHtml(it) {
+  return `<div class="bkd-menu" data-bkmenu="1">
+    <button type="button" onclick="bkDiaExcluirParcela('${it.k}','${it.id}',${it.parc})">${_BKD_IC.del}
+      <span><b>Excluir só esta parcela (${it.parc}/${it.totalParc})</b><small>As demais parcelas continuam no lançamento.</small></span></button>
+    <button type="button" onclick="bkDiaExcluir('${it.k}','${it.id}')">${_BKD_IC.del}
+      <span><b>Excluir o lançamento inteiro</b><small>Remove as ${it.totalParc} parcelas, inclusive as já ${it.k === 'pagar' ? 'pagas' : 'recebidas'}.</small></span></button>
+  </div>`;
+}
+
+function _bkDiaEditTransfHtml(it) {
+  const t = (db.transferencias || []).find(x => x.id === it.id);
+  if (!t) return '';
+  const opts = sel => db.bancos.map(b => `<option value="${b.id}" ${b.id === sel ? 'selected' : ''}>${_bkEsc(b.nome)}</option>`).join('');
+  return `<div class="bkd-edit" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'&&event.target.tagName!=='SELECT'){event.preventDefault();bkDiaSalvarTransf('${t.id}')}">
+    <div><label>Data</label><input id="bkd-tf-data" type="date" value="${t.data || ''}" max="${today()}"></div>
+    <div><label>Valor (R$)</label><input id="bkd-tf-valor" type="number" step="0.01" min="0" value="${t.valor || ''}"></div>
+    <div><label>Conta de origem</label><select id="bkd-tf-origem">${opts(t.origem)}</select></div>
+    <div><label>Conta de destino</label><select id="bkd-tf-destino">${opts(t.destino)}</select></div>
+    <div class="full"><label>Observação</label><input id="bkd-tf-obs" type="text" value="${_bkEsc(t.obs || '')}" placeholder="Opcional"></div>
+    <div class="bkd-edit-acts">
+      <button type="button" class="bkd-btn" onclick="bkDiaEditarTransf(null)">Cancelar</button>
+      <button type="button" class="bkd-btn pri" id="bkd-tf-salvar" onclick="bkDiaSalvarTransf('${t.id}')">Salvar alterações</button>
+    </div>
+  </div>`;
+}
+
+// ── Ações ────────────────────────────────────────────────────────
+function bkDiaMenu(key) {
+  if (!_bkDia) return;
+  _bkDia.menu = _bkDia.menu === key ? null : key;
+  _bkDia.edit = null;
+  _bkDiaRender(true);
+  if (_bkDia.menu) setTimeout(() => {
+    const m = document.querySelector('#bkd-list .bkd-menu');
+    if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, 20);
+}
+
+function bkDiaVerFatura(chave) {
+  bkFecharDia();
+  ccIrParaFatura(chave);
+}
+
+function bkDiaEditar(tipo, id) {
+  _bkDiaAtivo = true;
+  _bkDiaVoltar = id;
+  closeModal('modal-bk-dia');
+  if (tipo === 'pagar') editLancamento(id); else editLancReceber(id);
+  _bkDiaGarantirRetorno();
+}
+
+// Se a ação não abriu nenhuma janela (ex.: bloqueada por aprovação pendente),
+// devolve o usuário para a lista do dia em vez de deixá-lo sem nada na tela.
+function _bkDiaGarantirRetorno() {
+  setTimeout(() => {
+    if (_bkDiaAtivo && _bkDia && !document.querySelector('.modal-overlay.open') && paginaVisivel('bancos')) bkReabrirDia();
+  }, 60);
+}
+
+async function bkDiaEstornar(tipo, id, parc) {
+  _bkDiaAtivo = true;
+  closeModal('modal-bk-dia');
+  try {
+    if (tipo === 'pagar') await estornarPago(id, parc || 1); else await estornarRecebido(id, parc || 1);
+  } finally {
+    _bkDiaVoltar = id;
+    _aposEditarLancamento(id);
+    // Se nada foi alterado (ex.: usuário cancelou), garante que a janela volta.
+    if (_bkDia && !document.getElementById('modal-bk-dia').classList.contains('open') && paginaVisivel('bancos')) bkReabrirDia();
+  }
+}
+
+async function bkDiaExcluir(tipo, id) {
+  if (_bkDia) _bkDia.menu = null;
+  _bkDiaAtivo = true;
+  await fdDetalheExcluir(tipo, id);   // confirmação, aprovação, composições e redesenho
+  if (_bkDia && paginaVisivel('bancos')) bkReabrirDia();
+}
+
+function bkDiaExcluirParcela(tipo, id, parc) {
+  if (_bkDia) _bkDia.menu = null;
+  _bkDiaAtivo = true;
+  closeModal('modal-bk-dia');
+  fdExcluirParcela(tipo, id, parc);   // abre a janela de exclusão de parcela; ao concluir volta para cá
+  _bkDiaGarantirRetorno();
+}
+
+function bkDiaEditarTransf(key) {
+  if (!_bkDia) return;
+  _bkDia.edit = key && _bkDia.edit !== key ? key : null;
+  _bkDia.menu = null;
+  _bkDiaRender(true);
+  if (_bkDia.edit) setTimeout(() => {
+    const v = document.getElementById('bkd-tf-valor');
+    if (v) { v.focus(); v.select(); }
+    const row = document.querySelector(`#bkd-list .bkd-row[data-key="${key}"]`);
+    if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, 30);
+}
+
+async function bkDiaSalvarTransf(id) {
+  const t = (db.transferencias || []).find(x => x.id === id);
+  if (!t) { alert('Transferência não encontrada — a tela pode estar desatualizada.'); return; }
+  if (_bkTransfVinculo(id)) { alert('Esta transferência foi gerada automaticamente e não pode ser editada por aqui.'); return; }
+  const data = document.getElementById('bkd-tf-data').value;
+  const valor = Math.round((parseFloat(document.getElementById('bkd-tf-valor').value) || 0) * 100) / 100;
+  const origem = document.getElementById('bkd-tf-origem').value;
+  const destino = document.getElementById('bkd-tf-destino').value;
+  const obs = document.getElementById('bkd-tf-obs').value.trim();
+  if (!data) { alert('Informe a data da transferência.'); return; }
+  if (!valor || valor <= 0) { alert('Informe um valor maior que zero.'); return; }
+  if (!origem || !destino) { alert('Selecione a conta de origem e a de destino.'); return; }
+  if (origem === destino) { alert('A conta de origem deve ser diferente da conta de destino.'); return; }
+  if (typeof _transfEhContaCheque === 'function' && (_transfEhContaCheque(origem) || _transfEhContaCheque(destino))) {
+    alert('Transferências com a conta de cheques são feitas pela tela de cheques.'); return;
+  }
+  if (typeof _dataMovFuturaBloqueada === 'function' && _dataMovFuturaBloqueada(data, 'da transferência')) return;
+
+  const patch = { data, valor, origem, destino, obs };
+  const btn = document.getElementById('bkd-tf-salvar');
+  if (btn) { btn.disabled = true; btn.textContent = 'Salvando…'; }
+  const ok = await sbFetch('transferencias', 'PATCH', patch, `?id=eq.${id}`);
+  if (!ok) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Salvar alterações'; }
+    alert('❌ Não foi possível salvar a transferência.' + (typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : ''));
+    return;
+  }
+  Object.assign(t, patch);
+  bumpDbVer();
+  if (_bkDia) _bkDia.edit = null;
+  renderBancos(); renderFluxoBancoDiario(); renderDashboard();
+  if (typeof renderTransferencias === 'function') renderTransferencias();
+  bkReabrirDia();
+}
+
+async function bkDiaExcluirTransf(id) {
+  const t = (db.transferencias || []).find(x => x.id === id);
+  if (!t) return;
+  const vinc = _bkTransfVinculo(id);
+  if (vinc) { alert(`Esta transferência foi gerada por ${vinc}. Para desfazer, estorne pela origem — assim os saldos ficam corretos.`); return; }
+  if (!confirm(`Excluir a transferência de ${fmtBRL(t.valor)}\n${getBancoNome(t.origem)} → ${getBancoNome(t.destino)}?\n\nO saldo das contas envolvidas será recalculado.`)) return;
+  const ok = await sbFetch('transferencias', 'DELETE', null, `?id=eq.${id}`);
+  if (!ok) { alert('❌ Não foi possível excluir a transferência.' + (typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : '')); return; }
+  db.transferencias = db.transferencias.filter(x => x.id !== id);
+  bumpDbVer();
+  renderBancos(); renderFluxoBancoDiario(); renderDashboard();
+  if (typeof renderTransferencias === 'function') renderTransferencias();
+  bkReabrirDia();
+}
+
+async function bkDiaExcluirTerc(id) {
+  const e = (db.conta_terceiros || []).find(x => x.id === id);
+  if (!e) return;
+  if (!confirm(`Excluir este movimento de ${fmtBRL(Math.abs(Number(e.caixa) || 0))}?\n\nO saldo da conta e o saldo com o ${e.tipo === 'fornecedor' ? 'fornecedor' : 'cliente'} serão recalculados.`)) return;
+  if (!(await sbFetch('conta_terceiros', 'DELETE', null, `?id=eq.${id}`))) { alert('❌ Erro ao excluir.' + (typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : '')); return; }
+  db.conta_terceiros = db.conta_terceiros.filter(x => x.id !== id);
+  _chqPosAlteracao(null, null);
+  bkReabrirDia();
+}
+
+// Fecha o menu de exclusão ao clicar fora dele; atalhos de teclado.
+document.addEventListener('mousedown', ev => {
+  if (!_bkDia || !_bkDia.menu) return;
+  if (ev.target.closest && ev.target.closest('[data-bkmenu]')) return;
+  _bkDia.menu = null;
+  _bkDiaRender(true);
+});
+document.addEventListener('keydown', ev => {
+  const m = document.getElementById('modal-bk-dia');
+  if (!_bkDia || !m || !m.classList.contains('open')) return;
+  // Outra janela aberta por cima? deixa ela tratar o teclado.
+  if ([...document.querySelectorAll('.modal-overlay.open')].some(x => x !== m)) return;
+  const emCampo = /^(INPUT|SELECT|TEXTAREA)$/.test((ev.target && ev.target.tagName) || '');
+  if (ev.key === 'Escape') {
+    ev.preventDefault();
+    if (_bkDia.menu) { _bkDia.menu = null; _bkDiaRender(true); }
+    else if (_bkDia.edit) bkDiaEditarTransf(null);
+    else bkFecharDia();
+    return;
+  }
+  if (emCampo) return;
+  if (ev.key === 'ArrowLeft') { ev.preventDefault(); bkDiaNavegar(-1); }
+  if (ev.key === 'ArrowRight') { ev.preventDefault(); bkDiaNavegar(1); }
+});
 
 // ── Extrato da conta para impressão / PDF (retrato ou paisagem) ──────────
 function imprimirExtratoBanco(orientacao) {
@@ -17797,6 +18529,8 @@ function _fdRerenderOrigem() {
 }
 
 function _fdReabrirDrill() {
+  // Ação disparada pela janela de lançamentos do dia da tela Bancos: volta para ela.
+  if (typeof _bkDiaAtivo !== 'undefined' && _bkDiaAtivo && _bkDia && paginaVisivel('bancos')) { bkReabrirDia(); return; }
   if (!_fdDrillCtx) return;
   const box = document.querySelector('#modal-dia-detalhe .fd-drill-scroll');
   const topo = box ? box.scrollTop : 0;
@@ -17810,6 +18544,7 @@ function _fdReabrirDrill() {
 function abrirDetalheDiaFluxo(dateStr, filtro, origem) {
   origem = origem || 'diario';
   filtro = filtro || 'todos';
+  if (typeof _bkDiaAtivo !== 'undefined') _bkDiaAtivo = false;
   _fdDrillCtx = { data: dateStr, filtro, origem };
 
   let base, bancoSel, somenteAbertas;
