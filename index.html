@@ -17052,41 +17052,14 @@ function renderFluxoBancoDiario() {
   });
   const saldoInicialMes = saldoAcum;
 
-  // Movimentação real (paga/recebida) de cada dia do mês selecionado
+  // Movimentação real (paga/recebida) de cada dia do mês selecionado — mesmos
+  // lançamentos da janela do dia (pagamentos com várias formas já separados por conta).
   const porDia = {};
   for (let d = 1; d <= 31; d++) porDia[d] = { entrada: 0, saida: 0, n: 0 };
-  getParcelas(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || !p.dtpago) return;
-    const parts = p.dtpago.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (porDia[d]) { porDia[d].saida += (p.valParc || 0); porDia[d].n++; }
-  });
-  getParcelasReceber(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || !p.dtrecebido) return;
-    const parts = p.dtrecebido.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (porDia[d]) { porDia[d].entrada += (p.valParc || 0); porDia[d].n++; }
-  });
-  (db.transferencias || []).forEach(t => {
-    if (!t.data) return;
-    const parts = t.data.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
+  _bkItensPeriodo(primeiroDiaMes, `${ano}-${mesStr}-${String(diasNoMes).padStart(2, '0')}`, bancoIds).forEach(it => {
+    const d = parseInt(String(it.data).split('-')[2]);
     if (!porDia[d]) return;
-    if (bancoIds.includes(t.origem)) { porDia[d].saida += (t.valor || 0); porDia[d].n++; }
-    // Transferência entre duas contas do filtro é UM lançamento só (aparece uma vez na janela do dia)
-    if (bancoIds.includes(t.destino)) { porDia[d].entrada += (t.valor || 0); if (!bancoIds.includes(t.origem)) porDia[d].n++; }
-  });
-  (db.conta_terceiros || []).forEach(e => {
-    if (!e.caixa || !e.data || !bancoIds.includes(e.banco)) return;
-    const parts = e.data.split('-');
-    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
-    const d = parseInt(parts[2]);
-    if (!porDia[d]) return;
-    if (e.caixa > 0) porDia[d].entrada += Number(e.caixa); else porDia[d].saida += -Number(e.caixa);
-    porDia[d].n++;
+    porDia[d].entrada += it.entrada; porDia[d].saida += it.saida; porDia[d].n++;
   });
 
   const todayStr = today();
@@ -17206,13 +17179,27 @@ function _bkTransfVinculo(id) {
 
 // Lançamentos efetivados no dia para as contas escolhidas.
 function _bkDiaItens(dataStr, bancoIds) {
+  return _bkOrdenarItens(_bkItensPeriodo(dataStr, dataStr, bancoIds));
+}
+
+// Entradas primeiro (maior → menor), depois movimentos neutros, depois saídas.
+function _bkOrdenarItens(itens) {
+  const grupo = it => { const n = it.entrada - it.saida; return n > 0.005 ? 0 : (n < -0.005 ? 2 : 1); };
+  return itens.sort((a, b) => grupo(a) - grupo(b) || (Math.max(b.entrada, b.saida) - Math.max(a.entrada, a.saida)));
+}
+
+// Lançamentos efetivados entre dIni e dFim (inclusive) para as contas
+// escolhidas. Usado pela janela do dia e pela tabela do fluxo diário, para
+// que os dois sempre mostrem os mesmos números.
+function _bkItensPeriodo(dIni, dFim, bancoIds) {
   const itens = [];
   const variasContas = bancoIds.length > 1;
-  getParcelas(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || p.dtpago !== dataStr) return;
+  const noPer = d => !!d && d >= dIni && d <= dFim;
+  const parcsPag = getParcelas(true), parcsRec = getParcelasReceber(true);
+  const itemPagar = p => {
     const l = db.lancamentos.find(x => x.id === p.lancId) || {};
-    itens.push({
-      k: 'pagar', key: `P:${p.lancId}:${p.parcIdx}`, id: p.lancId, parc: p.parcIdx, totalParc: p.totalParc,
+    return {
+      k: 'pagar', key: `P:${p.lancId}:${p.parcIdx}`, data: p.dtpago, id: p.lancId, parc: p.parcIdx, totalParc: p.totalParc,
       entrada: 0, saida: p.valParc || 0, banco: p.banco,
       nome: getFornNome(p.forn) || '—', desc: l.obs || '',
       tags: [
@@ -17221,18 +17208,17 @@ function _bkDiaItens(dataStr, bancoIds) {
         p.prod ? { t: getProdNome(p.prod) } : null,
         p.catId ? { t: getDreCatNome(p.catId) } : null,
         p.nf ? { t: 'NF ' + p.nf } : null,
-        p.tipoPag ? { t: p.tipoPag } : null,
+        p.tipoPag ? { t: p.tipoPag, forma: 1 } : null,
         p.cartaoFatura ? { t: 'Fatura de cartão', c: 'c' } : null,
-        variasContas ? { t: getBancoNome(p.banco), c: 'c' } : null
+        variasContas ? { t: getBancoNome(p.banco), c: 'c', conta: 1 } : null
       ].filter(Boolean),
       cartaoChave: p.cartaoFatura || ''
-    });
-  });
-  getParcelasReceber(true).forEach(p => {
-    if (!bancoIds.includes(p.banco) || p.dtrecebido !== dataStr) return;
+    };
+  };
+  const itemReceber = p => {
     const l = db.lancreceber.find(x => x.id === p.lancId) || {};
-    itens.push({
-      k: 'receber', key: `R:${p.lancId}:${p.parcIdx}`, id: p.lancId, parc: p.parcIdx, totalParc: p.totalParc,
+    return {
+      k: 'receber', key: `R:${p.lancId}:${p.parcIdx}`, data: p.dtrecebido, id: p.lancId, parc: p.parcIdx, totalParc: p.totalParc,
       entrada: p.valParc || 0, saida: 0, banco: p.banco,
       nome: getClienteNome(p.cliente) || '—', desc: l.obs || '',
       tags: [
@@ -17241,18 +17227,20 @@ function _bkDiaItens(dataStr, bancoIds) {
         p.prod ? { t: getProdVendaNome(p.prod) } : null,
         p.catId ? { t: getDreCatNome(p.catId) } : null,
         p.nf ? { t: 'NF ' + p.nf } : null,
-        p.tipoPag ? { t: p.tipoPag } : null,
-        variasContas ? { t: getBancoNome(p.banco), c: 'c' } : null
+        p.tipoPag ? { t: p.tipoPag, forma: 1 } : null,
+        variasContas ? { t: getBancoNome(p.banco), c: 'c', conta: 1 } : null
       ].filter(Boolean)
-    });
-  });
+    };
+  };
+  parcsPag.forEach(p => { if (bancoIds.includes(p.banco) && noPer(p.dtpago)) itens.push(itemPagar(p)); });
+  parcsRec.forEach(p => { if (bancoIds.includes(p.banco) && noPer(p.dtrecebido)) itens.push(itemReceber(p)); });
   (db.transferencias || []).forEach(t => {
-    if (t.data !== dataStr) return;
+    if (!noPer(t.data)) return;
     const sai = bancoIds.includes(t.origem), ent = bancoIds.includes(t.destino);
     if (!sai && !ent) return;
     const interna = sai && ent;
     itens.push({
-      k: 'transf', key: `T:${t.id}`, id: t.id, entrada: ent ? (t.valor || 0) : 0, saida: sai ? (t.valor || 0) : 0,
+      k: 'transf', key: `T:${t.id}`, data: t.data, id: t.id, entrada: ent ? (t.valor || 0) : 0, saida: sai ? (t.valor || 0) : 0,
       banco: sai ? t.origem : t.destino,
       nome: interna ? 'Transferência entre contas' : (sai ? 'Transferência enviada' : 'Transferência recebida'),
       desc: `${getBancoNome(t.origem)}  →  ${getBancoNome(t.destino)}`,
@@ -17261,11 +17249,11 @@ function _bkDiaItens(dataStr, bancoIds) {
     });
   });
   (db.conta_terceiros || []).forEach(e => {
-    if (!e.caixa || e.data !== dataStr || !bancoIds.includes(e.banco)) return;
+    if (!e.caixa || !noPer(e.data) || !bancoIds.includes(e.banco)) return;
     const v = Number(e.caixa) || 0;
     const tp = e.tipo === 'fornecedor' ? 'Fornecedor' : 'Cliente';
     itens.push({
-      k: 'terc', key: `X:${e.id}`, id: e.id, entrada: v > 0 ? v : 0, saida: v < 0 ? -v : 0, banco: e.banco,
+      k: 'terc', key: `X:${e.id}`, data: e.data, id: e.id, entrada: v > 0 ? v : 0, saida: v < 0 ? -v : 0, banco: e.banco,
       nome: (typeof _nomePessoa === 'function' ? _nomePessoa(e.tipo, e.pessoa) : '') || tp,
       desc: e.descricao || '',
       tags: [
@@ -17276,9 +17264,76 @@ function _bkDiaItens(dataStr, bancoIds) {
       podeExcluir: ['devolucao', 'recebimento'].includes(e.origem) && !e.comp_id && !e.cheque_id
     });
   });
-  // Entradas primeiro (maior → menor), depois movimentos neutros, depois saídas.
-  const grupo = it => { const n = it.entrada - it.saida; return n > 0.005 ? 0 : (n < -0.005 ? 2 : 1); };
-  return itens.sort((a, b) => grupo(a) - grupo(b) || (Math.max(b.entrada, b.saida) - Math.max(a.entrada, a.saida)));
+  _bkAgruparComposicoes(itens, bancoIds, noPer, parcsPag, parcsRec, itemPagar, itemReceber, variasContas);
+  return itens;
+}
+
+// Pagamento/recebimento com várias formas (cheques, dinheiro, PIX…): no
+// banco, o valor inteiro é lançado na conta principal e o que foi por outra
+// conta é acertado com transferência automática (+ excedente/saldo abatido).
+// No extrato, essas partes são juntadas e cada conta mostra só o que entrou
+// ou saiu nela de fato (ex.: no Caixa, só o dinheiro; no Caixa Cheque, só os
+// cheques). Os saldos não mudam — é apenas a forma de exibir.
+function _bkAgruparComposicoes(itens, bancoIds, noPer, parcsPag, parcsRec, itemPagar, itemReceber, variasContas) {
+  (db.composicoes || []).forEach(c => {
+    if (!noPer(c.data)) return;
+    const ehRec = c.tipo === 'receber';
+    const princ = c.banco_principal;
+    if (!princ) return;
+    const trs = (c.transf_ids || []).map(id => (db.transferencias || []).find(t => t.id === id)).filter(Boolean);
+    const leds = (db.conta_terceiros || []).filter(e => e.comp_id === c.id && e.caixa && e.banco === princ);
+    if (!trs.length && !leds.length) return;
+    // Só agrupa quando tudo está na mesma data e a conta principal confere;
+    // senão, mostra os movimentos separados (como antes).
+    if (trs.some(t => t.data !== c.data || (ehRec ? t.origem : t.destino) !== princ)) return;
+    if (leds.some(e => e.data !== c.data)) return;
+    const parcs = (ehRec ? parcsRec : parcsPag).filter(p => p.lancId === c.lanc_id
+      && (c.parcelas || []).map(Number).includes(Number(p.parcIdx))
+      && p.banco === princ && (ehRec ? p.dtrecebido : p.dtpago) === c.data);
+    if (!parcs.length) return;
+
+    // Efeito líquido em cada conta (positivo = entrou)
+    const sg = ehRec ? 1 : -1;
+    const net = {};
+    const add = (b, v) => { net[b] = _r2((net[b] || 0) + v); };
+    parcs.forEach(p => add(princ, sg * (p.valParc || 0)));
+    leds.forEach(e => add(princ, Number(e.caixa) || 0));
+    trs.forEach(t => { add(t.origem, -(t.valor || 0)); add(t.destino, t.valor || 0); });
+
+    const pre = ehRec ? 'R' : 'P';
+    const rm = new Set([
+      ...parcs.map(p => `${pre}:${p.lancId}:${p.parcIdx}`),
+      ...trs.map(t => `T:${t.id}`),
+      ...leds.map(e => `X:${e.id}`)
+    ]);
+    for (let i = itens.length - 1; i >= 0; i--) if (rm.has(itens[i].key)) itens.splice(i, 1);
+
+    const totalComp = parcs.reduce((s, p) => s + (p.valParc || 0), 0);
+    const rotulo = typeof _rotuloFormasComp === 'function' ? _rotuloFormasComp(c.tipo, c.linhas || []) : '';
+    Object.keys(net).forEach(b => {
+      if (!bancoIds.includes(b)) return;
+      const v = net[b];
+      if (Math.abs(v) <= 0.005) return;
+      const base = (ehRec ? itemReceber : itemPagar)(parcs[0]);
+      const formas = [...new Set((c.linhas || [])
+        .filter(x => (x.tipo === 'cheque' || x.tipo === 'forma') && (x.banco || princ) === b)
+        .map(x => x.tipo === 'cheque' ? 'Cheque' : x.forma).filter(Boolean))];
+      const tags = base.tags.filter(t => !t.forma && !t.conta);
+      if (formas.length) tags.push({ t: formas.join(' + ') });
+      if (b === princ) leds.forEach(e => {
+        const nomeO = (typeof _TERC_ORIGEM !== 'undefined' && _TERC_ORIGEM[e.origem]) || 'Saldo';
+        tags.push({ t: `${nomeO} ${fmtBRL(Math.abs(Number(e.valor) || 0))}`, c: 'x' });
+      });
+      if (variasContas) tags.push({ t: getBancoNome(b), c: 'c' });
+      const parte = `Parte nesta conta de um ${ehRec ? 'recebimento' : 'pagamento'} de ${fmtBRL(totalComp)}${rotulo ? ' (' + rotulo + ')' : ''}`;
+      itens.push(Object.assign(base, {
+        key: `C:${c.id}:${b}`, data: c.data, banco: b,
+        entrada: v > 0 ? v : 0, saida: v < 0 ? -v : 0,
+        desc: [base.desc, parte].filter(Boolean).join(' · '),
+        tags, comp: c.id
+      }));
+    });
+  });
 }
 
 function bkAbrirDia(dataStr, filtro) {
