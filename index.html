@@ -2148,6 +2148,14 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
   .bkd-tit p { gap:6px; }
 }
 </style>
+<style>
+/* Parcelas alteradas manualmente (valor/vencimento) */
+.parc-card.parc-alt{background:#eff6ff !important;border-color:#3b82f6 !important}
+.parc-card.parc-alt .parc-tit{color:#1d4ed8 !important}
+.parc-card input.parc-in-alt{background:#dbeafe !important;border-color:#3b82f6 !important;color:#1e3a8a;font-weight:600}
+.parc-alt-info{display:none;margin-top:6px;font-size:10px;line-height:1.35;color:#1d4ed8;font-weight:600}
+.parc-card.parc-alt .parc-alt-info{display:block}
+</style>
 </head>
 <body>
 
@@ -4285,7 +4293,7 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
           <option value="26">26x</option><option value="27">27x</option><option value="28">28x</option>
           <option value="29">29x</option><option value="30">30x</option><option value="31">31x</option>
           <option value="32">32x</option><option value="33">33x</option><option value="34">34x</option>
-          <option value="35">35x</option><option value="36">36x</option>
+          <option value="35">35x</option><option value="36">36x</option><option value="37">37x</option><option value="38">38x</option><option value="39">39x</option><option value="40">40x</option><option value="41">41x</option><option value="42">42x</option><option value="43">43x</option><option value="44">44x</option><option value="45">45x</option><option value="46">46x</option><option value="47">47x</option><option value="48">48x</option><option value="49">49x</option><option value="50">50x</option><option value="51">51x</option><option value="52">52x</option><option value="53">53x</option><option value="54">54x</option><option value="55">55x</option><option value="56">56x</option><option value="57">57x</option><option value="58">58x</option><option value="59">59x</option><option value="60">60x</option><option value="61">61x</option><option value="62">62x</option><option value="63">63x</option><option value="64">64x</option><option value="65">65x</option><option value="66">66x</option><option value="67">67x</option><option value="68">68x</option><option value="69">69x</option><option value="70">70x</option><option value="71">71x</option><option value="72">72x</option><option value="73">73x</option><option value="74">74x</option><option value="75">75x</option><option value="76">76x</option><option value="77">77x</option><option value="78">78x</option><option value="79">79x</option><option value="80">80x</option><option value="81">81x</option><option value="82">82x</option><option value="83">83x</option><option value="84">84x</option><option value="85">85x</option><option value="86">86x</option><option value="87">87x</option><option value="88">88x</option><option value="89">89x</option><option value="90">90x</option><option value="91">91x</option><option value="92">92x</option><option value="93">93x</option><option value="94">94x</option><option value="95">95x</option><option value="96">96x</option><option value="97">97x</option><option value="98">98x</option><option value="99">99x</option><option value="100">100x</option><option value="101">101x</option><option value="102">102x</option><option value="103">103x</option><option value="104">104x</option><option value="105">105x</option><option value="106">106x</option><option value="107">107x</option><option value="108">108x</option><option value="109">109x</option><option value="110">110x</option><option value="111">111x</option><option value="112">112x</option><option value="113">113x</option><option value="114">114x</option><option value="115">115x</option><option value="116">116x</option><option value="117">117x</option><option value="118">118x</option><option value="119">119x</option><option value="120">120x</option>
         </select>
       </div>
       <div class="form-group"><label>Incluído no Financeiro?</label>
@@ -4296,6 +4304,11 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
       </div>
     </div>
     <div id="l-parcela-dates" style="display:none;margin-bottom:16px;">
+      <label id="l-dre-venc-wrap" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;">
+        <input type="checkbox" id="l-dre-venc" checked style="width:16px;height:16px;margin:2px 0 0;accent-color:#ea580c;flex-shrink:0;" />
+        <span style="font-size:12.5px;line-height:1.4;color:#334155;"><b>DRE pelo vencimento</b><br>
+        <span style="color:#64748b">A 1ª parcela fica na competência (mês da data da compra) e as demais entram na DRE no mês de vencimento de cada uma. Desligado: o valor total fica no mês da compra.</span></span>
+      </label>
       <div style="font-size:12px;font-weight:600;color:#ea580c;margin-bottom:10px;padding:8px 12px;background:#fff1e6;border-radius:6px;border-left:3px solid #ea580c;">
         📅 Datas de vencimento de cada parcela (opcional — substitui a geração automática mensal)
       </div>
@@ -4358,7 +4371,7 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
         <div class="el-sec-t">Parcelamento</div>
         <div class="el-grid">
           <div class="form-group"><label>Número de Parcelas</label>
-            <select id="lr-parcelas" onchange="toggleParcelaDates('lr-parcelas','lr-parcela-dates');lrResumo('lr')"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option><option value="13">13x</option><option value="14">14x</option><option value="15">15x</option><option value="16">16x</option><option value="17">17x</option><option value="18">18x</option><option value="19">19x</option><option value="20">20x</option><option value="21">21x</option><option value="22">22x</option><option value="23">23x</option><option value="24">24x</option><option value="25">25x</option><option value="26">26x</option><option value="27">27x</option><option value="28">28x</option><option value="29">29x</option><option value="30">30x</option><option value="31">31x</option><option value="32">32x</option><option value="33">33x</option><option value="34">34x</option><option value="35">35x</option><option value="36">36x</option></select>
+            <select id="lr-parcelas" onchange="toggleParcelaDates('lr-parcelas','lr-parcela-dates');lrResumo('lr')"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option><option value="13">13x</option><option value="14">14x</option><option value="15">15x</option><option value="16">16x</option><option value="17">17x</option><option value="18">18x</option><option value="19">19x</option><option value="20">20x</option><option value="21">21x</option><option value="22">22x</option><option value="23">23x</option><option value="24">24x</option><option value="25">25x</option><option value="26">26x</option><option value="27">27x</option><option value="28">28x</option><option value="29">29x</option><option value="30">30x</option><option value="31">31x</option><option value="32">32x</option><option value="33">33x</option><option value="34">34x</option><option value="35">35x</option><option value="36">36x</option><option value="37">37x</option><option value="38">38x</option><option value="39">39x</option><option value="40">40x</option><option value="41">41x</option><option value="42">42x</option><option value="43">43x</option><option value="44">44x</option><option value="45">45x</option><option value="46">46x</option><option value="47">47x</option><option value="48">48x</option><option value="49">49x</option><option value="50">50x</option><option value="51">51x</option><option value="52">52x</option><option value="53">53x</option><option value="54">54x</option><option value="55">55x</option><option value="56">56x</option><option value="57">57x</option><option value="58">58x</option><option value="59">59x</option><option value="60">60x</option><option value="61">61x</option><option value="62">62x</option><option value="63">63x</option><option value="64">64x</option><option value="65">65x</option><option value="66">66x</option><option value="67">67x</option><option value="68">68x</option><option value="69">69x</option><option value="70">70x</option><option value="71">71x</option><option value="72">72x</option><option value="73">73x</option><option value="74">74x</option><option value="75">75x</option><option value="76">76x</option><option value="77">77x</option><option value="78">78x</option><option value="79">79x</option><option value="80">80x</option><option value="81">81x</option><option value="82">82x</option><option value="83">83x</option><option value="84">84x</option><option value="85">85x</option><option value="86">86x</option><option value="87">87x</option><option value="88">88x</option><option value="89">89x</option><option value="90">90x</option><option value="91">91x</option><option value="92">92x</option><option value="93">93x</option><option value="94">94x</option><option value="95">95x</option><option value="96">96x</option><option value="97">97x</option><option value="98">98x</option><option value="99">99x</option><option value="100">100x</option><option value="101">101x</option><option value="102">102x</option><option value="103">103x</option><option value="104">104x</option><option value="105">105x</option><option value="106">106x</option><option value="107">107x</option><option value="108">108x</option><option value="109">109x</option><option value="110">110x</option><option value="111">111x</option><option value="112">112x</option><option value="113">113x</option><option value="114">114x</option><option value="115">115x</option><option value="116">116x</option><option value="117">117x</option><option value="118">118x</option><option value="119">119x</option><option value="120">120x</option></select>
           </div>
           <div class="form-group"><label>Taxa de Juros por atraso (% a.m.)</label>
             <input id="lr-juros" type="number" step="0.01" min="0" placeholder="Padrão do sistema" />
@@ -4521,7 +4534,7 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
         <div class="el-sec-t">Parcelamento</div>
         <div class="el-grid">
           <div class="form-group"><label>Número de Parcelas</label>
-            <select id="elr-parcelas" onchange="toggleParcelaDates('elr-parcelas','elr-parcela-dates');lrResumo('elr')"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option><option value="13">13x</option><option value="14">14x</option><option value="15">15x</option><option value="16">16x</option><option value="17">17x</option><option value="18">18x</option><option value="19">19x</option><option value="20">20x</option><option value="21">21x</option><option value="22">22x</option><option value="23">23x</option><option value="24">24x</option><option value="25">25x</option><option value="26">26x</option><option value="27">27x</option><option value="28">28x</option><option value="29">29x</option><option value="30">30x</option><option value="31">31x</option><option value="32">32x</option><option value="33">33x</option><option value="34">34x</option><option value="35">35x</option><option value="36">36x</option></select>
+            <select id="elr-parcelas" onchange="toggleParcelaDates('elr-parcelas','elr-parcela-dates');lrResumo('elr')"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option><option value="13">13x</option><option value="14">14x</option><option value="15">15x</option><option value="16">16x</option><option value="17">17x</option><option value="18">18x</option><option value="19">19x</option><option value="20">20x</option><option value="21">21x</option><option value="22">22x</option><option value="23">23x</option><option value="24">24x</option><option value="25">25x</option><option value="26">26x</option><option value="27">27x</option><option value="28">28x</option><option value="29">29x</option><option value="30">30x</option><option value="31">31x</option><option value="32">32x</option><option value="33">33x</option><option value="34">34x</option><option value="35">35x</option><option value="36">36x</option><option value="37">37x</option><option value="38">38x</option><option value="39">39x</option><option value="40">40x</option><option value="41">41x</option><option value="42">42x</option><option value="43">43x</option><option value="44">44x</option><option value="45">45x</option><option value="46">46x</option><option value="47">47x</option><option value="48">48x</option><option value="49">49x</option><option value="50">50x</option><option value="51">51x</option><option value="52">52x</option><option value="53">53x</option><option value="54">54x</option><option value="55">55x</option><option value="56">56x</option><option value="57">57x</option><option value="58">58x</option><option value="59">59x</option><option value="60">60x</option><option value="61">61x</option><option value="62">62x</option><option value="63">63x</option><option value="64">64x</option><option value="65">65x</option><option value="66">66x</option><option value="67">67x</option><option value="68">68x</option><option value="69">69x</option><option value="70">70x</option><option value="71">71x</option><option value="72">72x</option><option value="73">73x</option><option value="74">74x</option><option value="75">75x</option><option value="76">76x</option><option value="77">77x</option><option value="78">78x</option><option value="79">79x</option><option value="80">80x</option><option value="81">81x</option><option value="82">82x</option><option value="83">83x</option><option value="84">84x</option><option value="85">85x</option><option value="86">86x</option><option value="87">87x</option><option value="88">88x</option><option value="89">89x</option><option value="90">90x</option><option value="91">91x</option><option value="92">92x</option><option value="93">93x</option><option value="94">94x</option><option value="95">95x</option><option value="96">96x</option><option value="97">97x</option><option value="98">98x</option><option value="99">99x</option><option value="100">100x</option><option value="101">101x</option><option value="102">102x</option><option value="103">103x</option><option value="104">104x</option><option value="105">105x</option><option value="106">106x</option><option value="107">107x</option><option value="108">108x</option><option value="109">109x</option><option value="110">110x</option><option value="111">111x</option><option value="112">112x</option><option value="113">113x</option><option value="114">114x</option><option value="115">115x</option><option value="116">116x</option><option value="117">117x</option><option value="118">118x</option><option value="119">119x</option><option value="120">120x</option></select>
           </div>
           <div class="form-group"><label>Taxa de Juros por atraso (% a.m.)</label>
             <input id="elr-juros" type="number" step="0.01" min="0" placeholder="Padrão do sistema" />
@@ -4933,7 +4946,7 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
               <option value="33">33x</option>
               <option value="34">34x</option>
               <option value="35">35x</option>
-              <option value="36">36x</option>
+              <option value="36">36x</option><option value="37">37x</option><option value="38">38x</option><option value="39">39x</option><option value="40">40x</option><option value="41">41x</option><option value="42">42x</option><option value="43">43x</option><option value="44">44x</option><option value="45">45x</option><option value="46">46x</option><option value="47">47x</option><option value="48">48x</option><option value="49">49x</option><option value="50">50x</option><option value="51">51x</option><option value="52">52x</option><option value="53">53x</option><option value="54">54x</option><option value="55">55x</option><option value="56">56x</option><option value="57">57x</option><option value="58">58x</option><option value="59">59x</option><option value="60">60x</option><option value="61">61x</option><option value="62">62x</option><option value="63">63x</option><option value="64">64x</option><option value="65">65x</option><option value="66">66x</option><option value="67">67x</option><option value="68">68x</option><option value="69">69x</option><option value="70">70x</option><option value="71">71x</option><option value="72">72x</option><option value="73">73x</option><option value="74">74x</option><option value="75">75x</option><option value="76">76x</option><option value="77">77x</option><option value="78">78x</option><option value="79">79x</option><option value="80">80x</option><option value="81">81x</option><option value="82">82x</option><option value="83">83x</option><option value="84">84x</option><option value="85">85x</option><option value="86">86x</option><option value="87">87x</option><option value="88">88x</option><option value="89">89x</option><option value="90">90x</option><option value="91">91x</option><option value="92">92x</option><option value="93">93x</option><option value="94">94x</option><option value="95">95x</option><option value="96">96x</option><option value="97">97x</option><option value="98">98x</option><option value="99">99x</option><option value="100">100x</option><option value="101">101x</option><option value="102">102x</option><option value="103">103x</option><option value="104">104x</option><option value="105">105x</option><option value="106">106x</option><option value="107">107x</option><option value="108">108x</option><option value="109">109x</option><option value="110">110x</option><option value="111">111x</option><option value="112">112x</option><option value="113">113x</option><option value="114">114x</option><option value="115">115x</option><option value="116">116x</option><option value="117">117x</option><option value="118">118x</option><option value="119">119x</option><option value="120">120x</option>
             </select>
           </div>
         </div>
@@ -7786,8 +7799,8 @@ document.addEventListener('focusin', e => {
 // Lançamento parcelado criado já quitado: todas as parcelas ficam
 // pagas/recebidas na data informada (status por parcela em parcela_datas).
 function _parcelasTodasQuitadas(raw, n, data) {
-  const { datas, valores } = _parseParcelas(raw);
-  return JSON.stringify({ datas, valores, pagos: Array(n).fill(true), dtpagos: Array(n).fill(data) });
+  const { datas, valores, hist } = _parseParcelas(raw);
+  return JSON.stringify({ datas, valores, pagos: Array(n).fill(true), dtpagos: Array(n).fill(data), ...((hist) && (hist).length ? { hist: hist } : {}) });
 }
 
 // Preenche o campo de data de pagamento/recebimento nos formulários de edição.
@@ -7807,14 +7820,14 @@ function _preencherDataQuitacaoEdit(l, tipo, selId, wrapId, inputId) {
 // Mantém o status por parcela coerente com o "Pago?/Recebido?" do formulário de edição.
 function _ajustarParcelasQuitacaoEdit(raw, n, quitado, eraQuitado, data) {
   if ((n || 1) <= 1) return raw;
-  const { datas, valores, pagos, dtpagos } = _parseParcelas(raw);
+  const { datas, valores, pagos, dtpagos, hist } = _parseParcelas(raw);
   const p = pagos.slice(0, n), d = dtpagos.slice(0, n);
   while (p.length < n) p.push(false);
   while (d.length < n) d.push('');
   if (quitado) { for (let i = 0; i < n; i++) { if (!p[i]) { p[i] = true; d[i] = data; } else if (!d[i]) d[i] = data; } }
   else if (eraQuitado) { for (let i = 0; i < n; i++) { p[i] = false; d[i] = ''; } }
   else return raw;
-  return JSON.stringify({ datas, valores, pagos: p, dtpagos: d });
+  return JSON.stringify({ datas, valores, pagos: p, dtpagos: d, ...((hist) && (hist).length ? { hist: hist } : {}) });
 }
 
 function validarBancoObrigatorio(status, banco) {
@@ -8076,8 +8089,21 @@ async function saveLancamento() {
     parcela_datas: parcelas > 1 ? buildParcelaDatasPayload('l-parcela-dates', parcelas) : null
   };
   if (parcelas > 1 && pago === 'sim') lanc.parcela_datas = _parcelasTodasQuitadas(lanc.parcela_datas, parcelas, dtpago);
-  const rL = await sbFetch('lancamentos', 'POST', lanc);
+  // DRE pelo vencimento: cada parcela entra na DRE no mês do seu vencimento.
+  const _chkDVNovo = document.getElementById('l-dre-venc');
+  if (parcelas > 1 && _chkDVNovo && _chkDVNovo.checked) lanc.dre_pelo_venc = true;
+  let rL = await sbFetch('lancamentos', 'POST', lanc);
+  let _semColDreVenc = false;
+  if (!rL && lanc.dre_pelo_venc) {
+    const det = (window.SB_ULTIMO_ERRO && window.SB_ULTIMO_ERRO.detalhe || '').toLowerCase();
+    if (/dre_pelo_venc|column|schema/.test(det)) {
+      delete lanc.dre_pelo_venc;
+      rL = await sbFetch('lancamentos', 'POST', lanc);
+      if (rL) _semColDreVenc = true;
+    }
+  }
   if(!rL) { alert('❌ Erro ao salvar lançamento.' + sbErroDetalhe()); return; }
+  if (_semColDreVenc) alert('Lançamento salvo, mas sem "DRE pelo vencimento": falta a coluna no banco de dados.\n\nNo Supabase → SQL Editor, rode uma única vez:\n\nalter table lancamentos add column if not exists dre_pelo_venc boolean default false;\n\nDepois recarregue o sistema e marque a opção editando o lançamento.');
   _compPendente = null;
   db.lancamentos.push(lanc);
   if (_pend) await aplicarComposicao('pagar', lanc, Array.from({ length: parcelas }, (_, i) => i + 1), _pend);
@@ -8104,6 +8130,10 @@ function clearLancamento() {
   const grid = document.getElementById('l-parcela-dates-grid');
   if(container) container.style.display='none';
   if(grid) grid.innerHTML='';
+  const _dvNovo = document.getElementById('l-dre-venc');
+  if (_dvNovo) _dvNovo.checked = true;
+  const _lv = document.getElementById('l-valor');
+  if (_lv) _lv.classList.remove('parc-in-alt');
   // Reset conta fixa
   const fixaEl = document.getElementById('l-fixa');
   if (fixaEl) fixaEl.checked = false;
@@ -8424,7 +8454,7 @@ async function nfePreencherLancamento(nfe) {
     avisos.push(`Soma das duplicatas (${fmtBRL(somaDups)}) difere do total da NF (${fmtBRL(valor)}); usado o valor das duplicatas.`);
     valor = somaDups;
   }
-  if (dups.length > 36) { avisos.push(`A nota tem ${dups.length} duplicatas; o sistema aceita até 36 — confira as parcelas.`); dups = dups.slice(0, 36); }
+  if (dups.length > 120) { avisos.push(`A nota tem ${dups.length} duplicatas; o sistema aceita até 120 — confira as parcelas.`); dups = dups.slice(0, 120); }
   dups.sort((a, b) => (a.venc || '').localeCompare(b.venc || ''));
 
   // ── Abre o modal limpo e preenche ──
@@ -8483,6 +8513,7 @@ async function nfePreencherLancamento(nfe) {
       if (elV) elV.value = _nfeR2(d.valor).toFixed(2);
     });
     syncTotalParcelaValores('l-parcela-dates', n, 'l-parcelas');
+    _parcMarcarOrig('l-parcela-dates', n);
   }
 
   document.getElementById('l-obs').value = _nfeMontarObs(nfe);
@@ -8847,7 +8878,7 @@ async function updateLancamento() {
   l.banco    = banco;
   l.cat_dre  = document.getElementById('edit-catdre')   ? document.getElementById('edit-catdre').value   : (l.cat_dre||'');
   const manualDates = l.parcelas > 1 ? getManualParcelaDates('edit-parcela-dates', l.parcelas) : null;
-  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPayload('edit-parcela-dates', l.parcelas) : null;
+  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPayload('edit-parcela-dates', l.parcelas, _origLanc.parcela_datas) : null;
   l.parcela_datas = _preservarBaixasParcelas(l.parcela_datas, _origLanc.parcela_datas, l.parcelas);
   l.dtpago = (pago === 'sim') ? _dtQuitEdit : '';
   l.parcela_datas = _ajustarParcelasQuitacaoEdit(l.parcela_datas, l.parcelas, pago === 'sim', _origLanc.pago === 'sim', _dtQuitEdit);
@@ -8858,7 +8889,7 @@ async function updateLancamento() {
     for (let k = 0; k < l.parcelas; k++) {
       if (_orig.has(`${l.id}|${k + 1}`) && _ant.pagos[k] === true && _nv.pagos[k] !== true) { _nv.pagos[k] = true; _nv.dtpagos[k] = _ant.dtpagos[k] || ''; _mud = true; }
     }
-    if (_mud) l.parcela_datas = JSON.stringify({ datas: _nv.datas, valores: _nv.valores, pagos: _nv.pagos, dtpagos: _nv.dtpagos });
+    if (_mud) l.parcela_datas = JSON.stringify({ datas: _nv.datas, valores: _nv.valores, pagos: _nv.pagos, dtpagos: _nv.dtpagos, ...((_nv.hist) && (_nv.hist).length ? { hist: _nv.hist } : {}) });
   }
   // DRE pelo vencimento (só faz sentido parcelado). Precisa da coluna
   // dre_pelo_venc na tabela lancamentos (criada uma única vez no Supabase).
@@ -10824,10 +10855,10 @@ async function migrarPagamentosAntigos() {
   for (const l of afetados) {
     const n = l.parcelas || 1;
     const dtpago = l.dtpago || today();
-    const { datas, valores } = _parseParcelas(l.parcela_datas);
+    const { datas, valores, hist } = _parseParcelas(l.parcela_datas);
     const pagos = new Array(n).fill(true);
     const dtpagos = new Array(n).fill(dtpago);
-    l.parcela_datas = JSON.stringify({ datas, valores, pagos, dtpagos });
+    l.parcela_datas = JSON.stringify({ datas, valores, pagos, dtpagos, ...((hist) && (hist).length ? { hist: hist } : {}) });
     await sbFetch('lancamentos', 'PATCH', { parcela_datas: l.parcela_datas }, `?id=eq.${l.id}`);
     console.log(`✓ Migrado: ${l.forn} — ${l.prod} (${n} parcelas, todas marcadas pagas em ${dtpago})`);
   }
@@ -10864,10 +10895,10 @@ async function migrarRecebimentosAntigos() {
   for (const l of afetados) {
     const n = l.parcelas || 1;
     const dtrecebido = l.dtrecebido || today();
-    const { datas, valores } = _parseParcelas(l.parcela_datas);
+    const { datas, valores, hist } = _parseParcelas(l.parcela_datas);
     const pagos = new Array(n).fill(true);
     const dtpagos = new Array(n).fill(dtrecebido);
-    l.parcela_datas = JSON.stringify({ datas, valores, pagos, dtpagos });
+    l.parcela_datas = JSON.stringify({ datas, valores, pagos, dtpagos, ...((hist) && (hist).length ? { hist: hist } : {}) });
     await sbFetch('lancreceber', 'PATCH', { parcela_datas: l.parcela_datas }, `?id=eq.${l.id}`);
     console.log(`✓ Migrado: ${l.cliente} — ${l.prod} (${n} parcelas, todas marcadas recebidas em ${dtrecebido})`);
   }
@@ -12452,7 +12483,12 @@ function toggleParcelaDates(selectId, containerid) {
     const valorInput = formRoot.querySelector('input[type="number"][id*="valor"], input[id$="-valor"]');
     if (valorInput) totalValor = parseFloat(valorInput.value) || 0;
   }
-  const valorSugerido = totalValor > 0 ? (totalValor / n).toFixed(2) : '';
+  // Divide o total em parcelas iguais; a diferença de centavos vai na última,
+  // para que a soma das parcelas feche exatamente com o Valor Total.
+  const _baseParc = totalValor > 0 ? Math.floor((totalValor / n) * 100) / 100 : 0;
+  const valorSugeridoDe = i => totalValor > 0
+    ? (i === n - 1 ? (Math.round((totalValor - _baseParc * (n - 1)) * 100) / 100) : _baseParc).toFixed(2)
+    : '';
 
   // Data base para sugerir automaticamente o vencimento de cada parcela:
   // usa a Previsão de Pagamento/Recebimento (é a mesma referência usada na
@@ -12469,26 +12505,124 @@ function toggleParcelaDates(selectId, containerid) {
   grid.innerHTML = Array.from({length: n}, (_, i) => {
     const vencSugerido = dataBase ? (parcelaVencimento(dataBase, i+1, n) || '') : '';
     return `
-    <div style="background:#faf9f8;border:1.5px solid #e7e5e4;border-radius:8px;padding:10px 12px;">
-      <div style="font-size:11px;font-weight:700;color:#ea580c;margin-bottom:8px;">Parcela ${i+1}/${n}</div>
+    <div class="parc-card" id="${containerid}-c${i+1}" style="background:#faf9f8;border:1.5px solid #e7e5e4;border-radius:8px;padding:10px 12px;">
+      <div class="parc-tit" style="font-size:11px;font-weight:700;color:#ea580c;margin-bottom:8px;">Parcela ${i+1}/${n}</div>
       <div style="margin-bottom:6px;">
         <label style="font-size:10px;font-weight:600;color:#57534e;margin-bottom:3px;display:block;">Vencimento</label>
-        <input type="date" id="${containerid}-p${i+1}" value="${vencSugerido}" style="font-size:12px;padding:6px 9px;width:100%" />
+        <input type="date" id="${containerid}-p${i+1}" value="${vencSugerido}" style="font-size:12px;padding:6px 9px;width:100%" onchange="_parcOnEdit('${containerid}',${i+1})" />
       </div>
       <div>
         <label style="font-size:10px;font-weight:600;color:#57534e;margin-bottom:3px;display:block;">Valor (R$)</label>
-        <input type="number" step="0.01" min="0" id="${containerid}-v${i+1}" placeholder="0,00" value="${valorSugerido}" style="font-size:12px;padding:6px 9px;width:100%" oninput="syncTotalParcelaValores('${containerid}',${n},'${selectId}')" />
+        <input type="number" step="0.01" min="0" id="${containerid}-v${i+1}" placeholder="0,00" value="${valorSugeridoDe(i)}" style="font-size:12px;padding:6px 9px;width:100%" oninput="_parcOnEdit('${containerid}',${i+1});syncTotalParcelaValores('${containerid}',${n},'${selectId}',true)" />
       </div>
+      <div class="parc-alt-info" id="${containerid}-i${i+1}"></div>
     </div>`;
   }).join('');
+  const _sum = document.getElementById(containerid + '-sum');
+  if (_sum) _sum.remove();
+  _parcMarcarOrig(containerid, n);
 }
 
-function syncTotalParcelaValores(containerid, n, selectId) {
+// ── Parcelas editadas: cor diferente + memória de quem/quando alterou ──
+// Guarda o valor de cada campo no momento em que a grade foi montada ou
+// restaurada (data-orig). O que o usuário mudar depois disso fica destacado
+// e, ao salvar, vira um registro em parcela_datas.hist:
+// { p: nº da parcela, campo: 'valor'|'venc', de, para, u: usuário, em: data/hora }.
+function _parcMarcarOrig(containerid, n) {
+  for (let i = 1; i <= n; i++) {
+    ['p', 'v'].forEach(t => {
+      const el = document.getElementById(`${containerid}-${t}${i}`);
+      if (el) { el.dataset.orig = el.value || ''; el.dataset.alt = ''; el.classList.remove('parc-in-alt'); }
+    });
+    _parcPintar(containerid, i);
+  }
+}
+
+function _parcUsuarioAtual() {
+  return (typeof currentUser !== 'undefined' && currentUser) ? (currentUser.nome || currentUser.user || '—') : '—';
+}
+
+function _parcFmtDataHora(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const z = x => String(x).padStart(2, '0');
+  return `${z(d.getDate())}/${z(d.getMonth() + 1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`;
+}
+
+function _parcCampoMudou(el) {
+  if (!el) return false;
+  const o = el.dataset.orig || '', v = el.value || '';
+  if (el.type === 'number') return Math.round((parseFloat(o) || 0) * 100) !== Math.round((parseFloat(v) || 0) * 100);
+  return o !== v;
+}
+
+function _parcOnEdit(containerid, i) {
+  ['p', 'v'].forEach(t => {
+    const el = document.getElementById(`${containerid}-${t}${i}`);
+    if (!el) return;
+    const mudou = _parcCampoMudou(el);
+    el.dataset.alt = mudou ? '1' : '';
+    el.classList.toggle('parc-in-alt', mudou);
+  });
+  _parcPintar(containerid, i);
+}
+
+// Pinta o card: alterado agora (ainda não salvo) e/ou com histórico salvo.
+function _parcPintar(containerid, i) {
+  const card = document.getElementById(`${containerid}-c${i}`);
+  const info = document.getElementById(`${containerid}-i${i}`);
+  if (!card || !info) return;
+  const agora = ['p', 'v'].some(t => { const el = document.getElementById(`${containerid}-${t}${i}`); return el && el.dataset.alt === '1'; });
+  const hist = (card._hist || []);
+  const ult = hist.length ? hist[hist.length - 1] : null;
+  const linhas = [];
+  if (agora) linhas.push(`✎ Alterado agora por ${_parcUsuarioAtual()} (salvar para registrar)`);
+  if (ult) linhas.push(`✎ Últ. alteração: ${ult.u || '—'} em ${_parcFmtDataHora(ult.em)}`);
+  info.innerHTML = linhas.map(x => `<div>${x}</div>`).join('');
+  card.title = hist.map(h => `${_parcFmtDataHora(h.em)} · ${h.u || '—'} · ${h.campo === 'venc' ? 'Vencimento' : 'Valor'}: ${h.campo === 'venc' ? (h.de ? fmtDate(h.de) : '—') : (h.de != null && h.de !== '' ? fmtBRL(+h.de) : '—')} → ${h.campo === 'venc' ? (h.para ? fmtDate(h.para) : '—') : (h.para != null && h.para !== '' ? fmtBRL(+h.para) : '—')}`).join('\n');
+  card.classList.toggle('parc-alt', agora || hist.length > 0);
+}
+
+// Aplica o histórico salvo (parcela_datas.hist) aos cards da grade.
+function _parcAplicarHist(containerid, n, hist) {
+  for (let i = 1; i <= n; i++) {
+    const card = document.getElementById(`${containerid}-c${i}`);
+    if (card) card._hist = (hist || []).filter(h => h && h.p === i);
+    _parcPintar(containerid, i);
+  }
+}
+
+// Gera os registros de alteração (quem/quando) do que mudou na grade.
+function _parcColetarHist(containerid, n) {
+  const novos = [];
+  const em = new Date().toISOString();
+  const u = _parcUsuarioAtual();
+  for (let i = 1; i <= n; i++) {
+    [['p', 'venc'], ['v', 'valor']].forEach(([t, campo]) => {
+      const el = document.getElementById(`${containerid}-${t}${i}`);
+      if (!el || el.dataset.alt !== '1' || !_parcCampoMudou(el)) return;
+      const conv = x => campo === 'valor' ? (x === '' ? null : Math.round((parseFloat(x) || 0) * 100) / 100) : (x || null);
+      novos.push({ p: i, campo, de: conv(el.dataset.orig || ''), para: conv(el.value || ''), u, em });
+    });
+  }
+  return novos;
+}
+
+function syncTotalParcelaValores(containerid, n, selectId, atualizarTotal) {
   // Show a small sum indicator if values are filled
-  const total = Array.from({length: n}, (_, i) => {
-    const el = document.getElementById(`${containerid}-v${i+1}`);
-    return el ? parseFloat(el.value) || 0 : 0;
-  }).reduce((a,b) => a+b, 0);
+  const els = Array.from({length: n}, (_, i) => document.getElementById(`${containerid}-v${i+1}`));
+  const total = Math.round(els.map(el => el ? parseFloat(el.value) || 0 : 0).reduce((a,b) => a+b, 0) * 100) / 100;
+  // Parcela editada pelo usuário: o Valor Total passa a ser a soma das parcelas
+  // (só quando todas estão preenchidas, para não zerar o total no meio da digitação).
+  if (atualizarTotal && els.every(el => el && el.value !== '')) {
+    const vIn = document.getElementById(String(selectId || '').replace(/-parcelas$/, '') + '-valor');
+    if (vIn && Math.round((parseFloat(vIn.value) || 0) * 100) !== Math.round(total * 100)) {
+      vIn.value = total.toFixed(2);
+      vIn.classList.add('parc-in-alt');
+      vIn.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
 
   let indicator = document.getElementById(containerid + '-sum');
   if (!indicator) {
@@ -12509,16 +12643,16 @@ function syncTotalParcelaValores(containerid, n, selectId) {
 
 function _parseParcelas(raw) {
   // Retorna { datas: [...], valores: [...], pagos: [...], dtpagos: [...] } independente do formato salvo
-  if (!raw) return { datas: [], valores: [], pagos: [], dtpagos: [] };
+  if (!raw) return { datas: [], valores: [], pagos: [], dtpagos: [], hist: [] };
   const obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
-  if (Array.isArray(obj)) return { datas: obj, valores: [], pagos: [], dtpagos: [] }; // legado
-  return { datas: obj.datas || [], valores: obj.valores || [], pagos: obj.pagos || [], dtpagos: obj.dtpagos || [] };
+  if (Array.isArray(obj)) return { datas: obj, valores: [], pagos: [], dtpagos: [], hist: [] }; // legado
+  return { datas: obj.datas || [], valores: obj.valores || [], pagos: obj.pagos || [], dtpagos: obj.dtpagos || [], hist: obj.hist || [] };
 }
 
 // Atualiza o status de pagamento de UMA parcela específica dentro do JSON
 // unificado salvo em parcela_datas, preservando datas/valores já existentes.
 function _setParcelaPagoStatus(l, parcIdx, pago, dtpago) {
-  const { datas, valores, pagos, dtpagos } = _parseParcelas(l.parcela_datas);
+  const { datas, valores, pagos, dtpagos, hist } = _parseParcelas(l.parcela_datas);
   const n = l.parcelas || 1;
   const novosPagos = pagos.slice(0, n);
   const novosDtpagos = dtpagos.slice(0, n);
@@ -12526,7 +12660,7 @@ function _setParcelaPagoStatus(l, parcIdx, pago, dtpago) {
   while (novosDtpagos.length < n) novosDtpagos.push('');
   novosPagos[parcIdx - 1] = pago;
   novosDtpagos[parcIdx - 1] = pago ? dtpago : '';
-  return JSON.stringify({ datas, valores, pagos: novosPagos, dtpagos: novosDtpagos });
+  return JSON.stringify({ datas, valores, pagos: novosPagos, dtpagos: novosDtpagos, ...((hist) && (hist).length ? { hist: hist } : {}) });
 }
 
 function getManualParcelaDates(containerid, n) {
@@ -12549,11 +12683,14 @@ function getManualParcelaValores(containerid, n) {
 }
 
 // Monta o objeto unificado para salvar em parcela_datas
-function buildParcelaDatasPayload(containerid, n) {
+function buildParcelaDatasPayload(containerid, n, antigoRaw) {
   const datas = getManualParcelaDates(containerid, n);
   const valores = getManualParcelaValores(containerid, n);
-  if (!datas && !valores) return null;
-  return JSON.stringify({ datas: datas || [], valores: valores || [] });
+  let antigoHist = [];
+  try { antigoHist = _parseParcelas(antigoRaw).hist || []; } catch (e) {}
+  const hist = antigoHist.concat(_parcColetarHist(containerid, n));
+  if (!datas && !valores && !hist.length) return null;
+  return JSON.stringify({ datas: datas || [], valores: valores || [], ...(hist.length ? { hist } : {}) });
 }
 
 function setManualParcelaDates(containerid, raw) {
@@ -12581,7 +12718,7 @@ function setManualParcelaValores(containerid, raw) {
 // Restaura datas E valores a partir do campo parcela_datas salvo
 function restoreParcelaFields(containerid, raw) {
   if (!raw) return;
-  const { datas, valores } = _parseParcelas(raw);
+  const { datas, valores, hist } = _parseParcelas(raw);
   setTimeout(() => {
     datas.forEach((d, i) => {
       const el = document.getElementById(`${containerid}-p${i+1}`);
@@ -12591,6 +12728,10 @@ function restoreParcelaFields(containerid, raw) {
       const el = document.getElementById(`${containerid}-v${i+1}`);
       if (el && v != null) el.value = v;
     });
+    const grid = document.getElementById(containerid + '-grid');
+    const n = grid ? grid.querySelectorAll('.parc-card').length : 0;
+    _parcMarcarOrig(containerid, n);
+    _parcAplicarHist(containerid, n, hist);
   }, 60);
 }
 
@@ -13236,7 +13377,7 @@ async function updateLancReceber() {
   l.obs=document.getElementById('elr-obs').value;
   l.cat_dre = document.getElementById('elr-catdre') ? document.getElementById('elr-catdre').value : (l.cat_dre||'');
   const manualDates = l.parcelas > 1 ? getManualParcelaDates('elr-parcela-dates', l.parcelas) : null;
-  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPayload('elr-parcela-dates', l.parcelas) : null;
+  l.parcela_datas = l.parcelas > 1 ? buildParcelaDatasPayload('elr-parcela-dates', l.parcelas, _origLR.parcela_datas) : null;
   l.parcela_datas = _preservarBaixasParcelas(l.parcela_datas, _origLR.parcela_datas, l.parcelas);
   l.dtrecebido = (recebido === 'sim') ? _dtQuitEditR : '';
   l.parcela_datas = _ajustarParcelasQuitacaoEdit(l.parcela_datas, l.parcelas, recebido === 'sim', _origLR.recebido === 'sim', _dtQuitEditR);
@@ -19228,7 +19369,7 @@ async function confirmarExcluirParcela() {
   const payload = {
     valor: r.novoValor,
     parcelas: r.novoN,
-    parcela_datas: JSON.stringify({ datas: r.datas, valores: r.valores, pagos: r.pagos, dtpagos: r.dtpagos })
+    parcela_datas: JSON.stringify({ datas: r.datas, valores: r.valores, pagos: r.pagos, dtpagos: r.dtpagos, ...((_parseParcelas(l.parcela_datas).hist) && (_parseParcelas(l.parcela_datas).hist).length ? { hist: _parseParcelas(l.parcela_datas).hist } : {}) })
   };
   if (tipo === 'pagar') {
     payload.pago   = todasQuitadas ? 'sim' : 'nao';
@@ -19393,7 +19534,7 @@ function _preservarBaixasParcelas(novoRaw, antigoRaw, n) {
   const novo = _parseParcelas(novoRaw);
   return JSON.stringify({
     datas: novo.datas, valores: novo.valores,
-    pagos: antigo.pagos.slice(0, n), dtpagos: antigo.dtpagos.slice(0, n)
+    pagos: antigo.pagos.slice(0, n), dtpagos: antigo.dtpagos.slice(0, n), ...((novo.hist) && (novo.hist).length ? { hist: novo.hist } : {})
   });
 }
 
