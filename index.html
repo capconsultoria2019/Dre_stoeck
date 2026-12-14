@@ -681,65 +681,138 @@ th.ef-th { padding:8px 8px 8px 12px; }
 .cob-vazio b { display:block; font-size:30px; color:#16a34a; }
 @media (max-width:900px) { .cob-kpis { grid-template-columns:1fr 1fr; } .cob-aging-leg { grid-template-columns:repeat(3,1fr); } .cob-cli-h { grid-template-columns:20px 1fr auto; } .cob-cli-h .cob-cli-num.hm { display:none; } }
 /* ── AVISOS DE VENCIMENTO (janela ao entrar) ── */
-#modal-avisos { z-index:190; backdrop-filter:blur(2px); }
-#modal-avisos .modal { max-width:1180px; width:96vw; max-height:92vh; padding:0; overflow:hidden; display:flex; flex-direction:column; border-radius:16px; box-shadow:0 24px 60px rgba(15,23,42,.35); }
-.av-head { background:linear-gradient(135deg,#1f2937 0%,#111827 100%); color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-.av-head h2 { margin:0; font-size:18px; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; gap:10px; }
-.av-head h2 .av-ico { width:34px; height:34px; border-radius:10px; background:#ea580c; display:flex; align-items:center; justify-content:center; }
-.av-head h2 .av-ico svg { width:18px; height:18px; }
-.av-head .av-sub { font-size:12px; color:#cbd5e1; margin-top:3px; font-weight:500; }
-.av-head-ctrl { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-.av-head-ctrl input, .av-head-ctrl select { background:#374151; border:1px solid #4b5563; color:#fff; border-radius:8px; padding:7px 10px; font-size:13px; width:auto; }
-.av-head-ctrl input::placeholder { color:#9ca3af; }
-.av-head-ctrl input { width:220px; }
-.av-x { background:transparent; border:none; color:#cbd5e1; font-size:22px; cursor:pointer; line-height:1; padding:2px 6px; border-radius:6px; }
-.av-x:hover { background:#374151; color:#fff; }
-.av-body { padding:18px 24px; overflow:auto; background:#f8fafc; flex:1; }
-.av-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
-.av-kpi { position:relative; border-radius:12px; padding:14px 16px 14px 18px; background:#fff; border:1px solid #e5e7eb; box-shadow:0 1px 2px rgba(0,0,0,.04); overflow:hidden; }
-.av-kpi:before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
-.av-kpi.atr:before { background:#dc2626; } .av-kpi.ven:before { background:#f59e0b; }
-.av-kpi .lbl { font-size:10.5px; color:#6b7280; text-transform:uppercase; letter-spacing:.6px; font-weight:700; }
-.av-kpi .val { font-family:'DM Mono',monospace; font-size:20px; font-weight:700; margin:4px 0 2px; color:#111827; }
-.av-kpi.atr .val { color:#b91c1c; } .av-kpi.ven .val { color:#b45309; }
-.av-kpi .qtd { font-size:12px; color:#6b7280; }
-.av-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-.av-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.04); }
-.av-card-h { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #eef0f3; }
-.av-card-h h3 { margin:0; font-size:14px; font-weight:800; color:#111827; display:flex; align-items:center; gap:8px; }
-.av-card-h h3 i { width:8px; height:8px; border-radius:50%; display:inline-block; }
-.av-tabs { display:flex; gap:4px; background:#f1f5f9; border-radius:8px; padding:3px; }
-.av-tab { border:none; background:transparent; font-size:12px; font-weight:700; color:#475569; padding:5px 10px; border-radius:6px; cursor:pointer; white-space:nowrap; }
-.av-tab.on { background:#fff; color:#111827; box-shadow:0 1px 2px rgba(0,0,0,.08); }
-.av-tab .n { display:inline-block; min-width:18px; padding:0 5px; border-radius:9px; font-size:10.5px; margin-left:4px; }
+#modal-avisos { z-index:190; backdrop-filter:blur(3px); background:rgba(15,23,42,.55); }
+#modal-avisos .modal { max-width:1240px; width:96vw; max-height:94vh; padding:0; overflow:hidden; display:flex; flex-direction:column; border-radius:18px; border:none; box-shadow:0 30px 80px rgba(15,23,42,.40), 0 0 0 1px rgba(15,23,42,.06); background:#f6f7f9; }
+#modal-avisos input, #modal-avisos select { white-space:nowrap; }
+/* cabeçalho */
+.av-head { background:radial-gradient(120% 140% at 0% 0%,#273244 0%,#151b26 55%,#0f141d 100%); color:#fff; padding:18px 24px 16px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.av-head-l { display:flex; align-items:center; gap:14px; min-width:0; }
+.av-ico { width:42px; height:42px; flex:0 0 42px; border-radius:12px; background:linear-gradient(145deg,#fb923c,#ea580c); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(234,88,12,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+.av-ico svg { width:20px; height:20px; }
+.av-head h2 { margin:0; font-size:19px; font-weight:800; letter-spacing:-.2px; line-height:1.15; }
+.av-head .av-sub { font-size:12px; color:#94a3b8; margin-top:4px; font-weight:500; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.av-live { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:#86efac; background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.25); padding:2px 8px; border-radius:20px; }
+.av-live:before { content:''; width:6px; height:6px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,.25); animation:avPulse 2s infinite; }
+@keyframes avPulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+.av-head-r { display:flex; align-items:center; gap:8px; }
+.av-x { width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); color:#cbd5e1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:all .15s; }
+.av-x svg { width:16px; height:16px; }
+.av-x:hover { background:rgba(255,255,255,.14); color:#fff; }
+/* barra de filtros */
+.av-toolbar { background:#fff; border-bottom:1px solid #e6e8ec; padding:12px 24px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.av-search { position:relative; flex:0 1 250px; min-width:190px; }
+.av-search svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#94a3b8; pointer-events:none; }
+#modal-avisos .av-search input { width:100%; padding:8px 30px 8px 34px; font-size:13px; border:1px solid #dfe3e8; border-radius:9px; background:#f8fafc; height:36px; }
+#modal-avisos .av-search input:focus { border-color:#ea580c; background:#fff; box-shadow:0 0 0 3px rgba(234,88,12,.12); }
+.av-search .av-clr { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:22px; height:22px; border:none; background:#e2e8f0; color:#475569; border-radius:6px; cursor:pointer; display:none; font-size:13px; line-height:1; padding:0; }
+.av-search.has .av-clr { display:block; }
+.av-per-lbl { font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.6px; display:flex; align-items:center; gap:6px; margin:0; }
+.av-per-lbl svg { width:14px; height:14px; }
+.av-seg { display:inline-flex; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:10px; padding:3px; gap:2px; flex-wrap:wrap; }
+.av-seg button { border:none; background:transparent; font-family:inherit; font-size:12.5px; font-weight:600; color:#475569; padding:6px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; transition:all .12s; display:inline-flex; align-items:center; gap:5px; }
+.av-seg button svg { width:13px; height:13px; }
+.av-seg button:hover { color:#0f172a; background:rgba(255,255,255,.6); }
+.av-seg button.on { background:#fff; color:#c2410c; box-shadow:0 1px 3px rgba(15,23,42,.12), 0 0 0 1px rgba(234,88,12,.18); }
+.av-datas { display:none; align-items:center; gap:8px; padding:4px 6px 4px 10px; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; }
+.av-datas.show { display:inline-flex; }
+.av-datas span { font-size:11.5px; font-weight:700; color:#9a3412; }
+#modal-avisos .av-datas input[type=date] { width:142px; height:30px; padding:4px 8px; font-size:12.5px; border:1px solid #fdba74; border-radius:7px; background:#fff; font-family:'DM Mono',monospace; }
+#modal-avisos .av-datas input[type=date]:focus { border-color:#ea580c; box-shadow:0 0 0 3px rgba(234,88,12,.15); }
+.av-datas .av-arrow { color:#fb923c; font-weight:700; }
+.av-tb-r { margin-left:auto; display:flex; align-items:center; gap:8px; }
+.av-chip-per { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; padding:6px 10px; border-radius:9px; white-space:nowrap; }
+.av-chip-per b { font-family:'DM Mono',monospace; font-weight:600; color:#0f172a; }
+.av-chip-per svg { width:13px; height:13px; color:#64748b; }
+.av-tb-btn { height:34px; display:inline-flex; align-items:center; gap:6px; border:1px solid #dfe3e8; background:#fff; color:#334155; font-family:inherit; font-size:12.5px; font-weight:600; padding:0 12px; border-radius:9px; cursor:pointer; transition:all .12s; white-space:nowrap; }
+.av-tb-btn svg { width:14px; height:14px; }
+.av-tb-btn:hover { border-color:#cbd5e1; background:#f8fafc; color:#0f172a; }
+.av-erro { font-size:11.5px; color:#b91c1c; font-weight:600; }
+/* corpo */
+.av-body { padding:18px 24px 20px; overflow:auto; flex:1; }
+.av-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.av-kpi { position:relative; border-radius:14px; padding:14px 14px; background:#fff; border:1px solid #e6e8ec; box-shadow:0 1px 2px rgba(15,23,42,.04); overflow:hidden; display:flex; gap:12px; align-items:flex-start; text-align:left; font-family:inherit; cursor:pointer; transition:transform .12s, box-shadow .12s, border-color .12s; }
+.av-kpi:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(15,23,42,.08); }
+.av-kpi.sel { border-color:currentColor; background:linear-gradient(180deg,#fff 0%,#fffdfb 100%); }
+.av-kpi .ic { width:32px; height:32px; flex:0 0 32px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+.av-kpi .ic svg { width:18px; height:18px; }
+.av-kpi .tx { min-width:0; flex:1; }
+.av-kpi .lbl { display:block; font-size:10.5px; color:#64748b; text-transform:uppercase; letter-spacing:.6px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.av-kpi .val { display:block; font-family:'DM Mono',monospace; font-size:18.5px; font-weight:700; margin:5px 0 3px; color:#0f172a; letter-spacing:-.4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.av-kpi .qtd { display:block; font-size:11.5px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.av-kpi .qtd b { color:#334155; font-weight:700; }
+.av-kpi.atr { color:#dc2626; } .av-kpi.atr .ic { background:#fef2f2; color:#dc2626; } .av-kpi.atr .val { color:#b91c1c; }
+.av-kpi.ven { color:#d97706; } .av-kpi.ven .ic { background:#fffbeb; color:#d97706; } .av-kpi.ven .val { color:#b45309; }
+.av-kpi.sel { box-shadow:0 0 0 3px color-mix(in srgb, currentColor 14%, transparent); }
+.av-kpi.saldo { background:linear-gradient(145deg,#1e293b,#0f172a); border-color:#0f172a; color:#fff; cursor:default; }
+.av-kpi.saldo:hover { transform:none; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.av-kpi.saldo .ic { background:rgba(255,255,255,.08); color:#e2e8f0; }
+.av-kpi.saldo .lbl { color:#94a3b8; } .av-kpi.saldo .qtd { color:#94a3b8; }
+.av-kpi.saldo .val.pos { color:#4ade80; } .av-kpi.saldo .val.neg { color:#f87171; }
+.av-cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.av-card { background:#fff; border:1px solid #e6e8ec; border-radius:14px; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.04); display:flex; flex-direction:column; min-width:0; }
+.av-card-h { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid #eef0f3; flex-wrap:wrap; }
+.av-card-h h3 { margin:0; font-size:14.5px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:9px; letter-spacing:-.1px; }
+.av-card-h h3 .dot { width:26px; height:26px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+.av-card-h h3 .dot svg { width:14px; height:14px; }
+.av-tabs { display:flex; gap:2px; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:9px; padding:3px; }
+.av-tab { border:none; background:transparent; font-family:inherit; font-size:12px; font-weight:600; color:#475569; padding:5px 10px; border-radius:6px; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; }
+.av-tab:hover { color:#0f172a; }
+.av-tab.on { background:#fff; color:#0f172a; box-shadow:0 1px 3px rgba(15,23,42,.12); }
+.av-tab .n { display:inline-block; min-width:20px; padding:1px 6px; border-radius:9px; font-size:10.5px; font-weight:700; text-align:center; }
 .av-tab .n.atr { background:#fee2e2; color:#b91c1c; } .av-tab .n.ven { background:#fef3c7; color:#92400e; }
-.av-lista { max-height:46vh; overflow:auto; }
-.av-lista table { width:100%; border-collapse:collapse; font-size:12.5px; }
-.av-lista thead th { position:sticky; top:0; background:#f8fafc; color:#64748b; font-size:10.5px; text-transform:uppercase; letter-spacing:.5px; font-weight:700; text-align:left; padding:7px 10px; border-bottom:1px solid #e5e7eb; z-index:1; }
+.av-lista { max-height:46vh; overflow:auto; flex:1; }
+.av-lista table { width:100%; border-collapse:collapse; font-size:12.5px; table-layout:fixed; }
+.av-lista thead th { position:sticky; top:0; background:#f8fafc; color:#64748b; font-size:10.5px; text-transform:uppercase; letter-spacing:.55px; font-weight:700; text-align:left; padding:8px 12px; border-bottom:1px solid #e6e8ec; z-index:1; white-space:nowrap; user-select:none; }
 .av-lista thead th.r { text-align:right; }
-.av-lista td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:middle; color:#1f2937; }
-.av-lista tr:hover td { background:#fafafa; }
-.av-lista td.v { text-align:right; font-family:'DM Mono',monospace; white-space:nowrap; font-weight:600; }
-.av-lista td.d { white-space:nowrap; color:#475569; font-family:'DM Mono',monospace; font-size:12px; }
-.av-lista td.n { line-height:1.3; }
-.av-lista td.n small { display:block; color:#94a3b8; font-size:11px; }
-.av-pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; white-space:nowrap; }
-.av-pill.atr { background:#fee2e2; color:#b91c1c; } .av-pill.hoje { background:#ffedd5; color:#c2410c; }
-.av-pill.ven { background:#f1f5f9; color:#475569; } .av-pill.inv { background:#fef2f2; color:#991b1b; border:1px dashed #fca5a5; }
+.av-lista thead th.s { cursor:pointer; }
+.av-lista thead th.s:hover { color:#0f172a; }
+.av-lista thead th .ar { display:inline-block; margin-left:4px; font-size:9px; opacity:.35; }
+.av-lista thead th.ativo { color:#c2410c; } .av-lista thead th.ativo .ar { opacity:1; }
+.av-lista td { padding:9px 12px; border-bottom:1px solid #f1f3f6; vertical-align:middle; color:#1f2937; }
+.av-lista tbody tr { transition:background .1s; }
+.av-lista tbody tr:hover td { background:#fafbfc; }
+.av-lista tbody tr:last-child td { border-bottom:none; }
+.av-lista td.d { white-space:nowrap; }
+.av-lista td.d .dt { font-family:'DM Mono',monospace; font-size:12.5px; font-weight:600; color:#1e293b; display:flex; align-items:baseline; gap:5px; }
+.av-lista td.d .dt em { font-style:normal; font-family:'Plus Jakarta Sans',sans-serif; font-size:10.5px; color:#94a3b8; font-weight:600; text-transform:lowercase; }
+.av-lista td.d .av-pill { margin-top:4px; }
+.av-lista td.n { min-width:0; }
+.av-lista td.n .nm { font-weight:600; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.av-lista td.n small { display:block; color:#94a3b8; font-size:11px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.av-lista td.v { text-align:right; font-family:'DM Mono',monospace; white-space:nowrap; font-weight:700; color:#0f172a; font-size:13px; }
+.av-lista mark { background:#fde68a; color:inherit; border-radius:2px; padding:0 1px; }
+.av-pill { display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:20px; white-space:nowrap; line-height:1.5; }
+.av-pill:before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; }
+.av-pill.atr { background:#fff1f2; color:#e11d48; }
+.av-pill.atr2 { background:#fee2e2; color:#b91c1c; }
+.av-pill.atr3 { background:#7f1d1d; color:#fff; }
+.av-pill.hoje { background:#ffedd5; color:#c2410c; }
+.av-pill.ven { background:#eff6ff; color:#1d4ed8; }
+.av-pill.inv { background:#fef2f2; color:#991b1b; border:1px dashed #fca5a5; }
+.av-pill.inv:before { display:none; }
 .av-acts { display:flex; gap:4px; justify-content:flex-end; white-space:nowrap; }
-.av-btn { width:28px; height:28px; border-radius:7px; border:1px solid #e5e7eb; background:#fff; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; color:#475569; transition:all .12s; }
+.av-btn { width:28px; height:28px; border-radius:8px; border:1px solid #e2e8f0; background:#fff; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; color:#64748b; transition:all .12s; }
 .av-btn svg { width:14px; height:14px; }
-.av-btn:hover { border-color:#cbd5e1; background:#f8fafc; color:#111827; }
-.av-btn.ok { background:#16a34a; border-color:#16a34a; color:#fff; } .av-btn.ok:hover { background:#15803d; }
+.av-btn:hover { border-color:#cbd5e1; background:#f8fafc; color:#0f172a; }
+.av-btn.ok { background:#16a34a; border-color:#16a34a; color:#fff; box-shadow:0 1px 2px rgba(22,163,74,.3); } .av-btn.ok:hover { background:#15803d; border-color:#15803d; }
 .av-btn.del:hover { background:#fef2f2; border-color:#fecaca; color:#dc2626; }
-.av-btn.cc { width:auto; padding:0 8px; font-size:11px; font-weight:700; }
-.av-tot { display:flex; justify-content:space-between; padding:10px 16px; background:#f8fafc; border-top:1px solid #eef0f3; font-size:12px; color:#475569; font-weight:700; }
-.av-tot b { font-family:'DM Mono',monospace; color:#111827; }
-.av-vazio { padding:34px 16px; text-align:center; color:#94a3b8; font-size:13px; }
-.av-vazio b { display:block; font-size:22px; margin-bottom:4px; color:#16a34a; }
-.av-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 24px; border-top:1px solid #e5e7eb; background:#fff; flex-wrap:wrap; }
-.av-foot .av-dica { font-size:11.5px; color:#94a3b8; }
-@media (max-width:900px) { .av-cols { grid-template-columns:1fr !important; } .av-kpis { grid-template-columns:1fr 1fr !important; } .av-head-ctrl input { width:150px; } }
+.av-btn.cc { width:auto; padding:0 9px; font-size:11px; font-weight:700; gap:4px; font-family:inherit; color:#334155; }
+.av-tot { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; background:#f8fafc; border-top:1px solid #eef0f3; font-size:12px; color:#64748b; font-weight:600; }
+.av-tot b { font-family:'DM Mono',monospace; color:#0f172a; font-size:13.5px; margin-left:6px; }
+.av-vazio { padding:40px 16px; text-align:center; color:#64748b; font-size:13px; flex:1; }
+.av-vazio .vi { width:46px; height:46px; margin:0 auto 10px; border-radius:50%; background:#dcfce7; color:#16a34a; display:flex; align-items:center; justify-content:center; }
+.av-vazio .vi svg { width:22px; height:22px; }
+.av-vazio .vt { font-weight:700; color:#0f172a; font-size:13.5px; margin-bottom:2px; }
+/* rodapé */
+.av-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 24px; border-top:1px solid #e6e8ec; background:#fff; flex-wrap:wrap; }
+.av-foot .av-dica { font-size:11.5px; color:#94a3b8; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.av-foot .av-dica span { display:inline-flex; align-items:center; gap:5px; }
+.av-foot .av-dica i { width:18px; height:18px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #e2e8f0; color:#64748b; font-style:normal; }
+.av-foot .av-dica i.ok { background:#16a34a; border-color:#16a34a; color:#fff; }
+.av-foot .av-dica i svg { width:11px; height:11px; }
+@media (max-width:1100px) { .av-kpis { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .av-tb-r { margin-left:0; } }
+@media (max-width:900px) { .av-cols { grid-template-columns:1fr !important; } .av-search { flex:1 1 100%; } .av-head, .av-toolbar, .av-body, .av-foot { padding-left:16px; padding-right:16px; } }
+@media (max-width:560px) { .av-kpis { grid-template-columns:1fr !important; } }
 /* ── DFC ── */
 .dfc-table { width:100%; border-collapse:collapse; font-size:13px; }
 .dfc-table th { background:#faf9f7; padding:8px 12px; text-align:right; font-size:11px; font-weight:700; color:#57534e; text-transform:uppercase; letter-spacing:.4px; white-space:nowrap; border-bottom:2px solid #e7e5e4; }
@@ -1866,9 +1939,85 @@ body.menu-oculto .sidebar { transform:translateX(-248px); }
 
 @media print { .mobile-topbar, .mobile-quickbar, .mobile-nav-backdrop { display:none !important; } }
 
+/* ══════════ PRINTS DIÁRIOS — BANCOS / CAIXAS (prb-*) ══════════ */
+/* Palco fora da tela onde a cópia da tela de Bancos é montada para virar imagem */
+.prb-stage { position:fixed; left:-30000px; top:0; width:1560px; padding:24px 30px 6px; background:#faf9f7; color:#1f2937; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; pointer-events:none; }
+.prb-stage .cxb-head-acts, .prb-stage .cxb-add, .prb-stage .cxb-acts, .prb-stage #btn-corrigir-orfaos { display:none !important; }
+.prb-stage .cxb-card { box-shadow:none !important; transform:none !important; }
+.prb-carimbo { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; padding:9px 16px; border-radius:10px; background:#fff; border:1px solid #e7e5e4; font-size:12.5px; color:#57534e; }
+.prb-carimbo b { color:#1c1917; }
+.prb-carimbo .prb-carimbo-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ea580c; margin-right:8px; vertical-align:middle; }
+
+/* Tela */
+#page-prints-bancos .prb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+#page-prints-bancos .prb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.prb-head-acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.prb-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:18px; }
+.prb-st { background:#fff; border:1px solid #ece9e5; border-radius:14px; padding:14px 16px; min-width:0; }
+.prb-st > span { display:block; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; color:#a8a29e; }
+.prb-st > b { display:block; font-family:'Sora',sans-serif; font-size:17px; font-weight:800; color:#1c1917; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prb-st > b.ok { color:#16a34a; } .prb-st > b.esp { color:#d97706; } .prb-st > b.off { color:#a8a29e; }
+.prb-st > small { display:block; font-size:12px; color:#78716c; margin-top:3px; }
+.prb-cfg { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.prb-cfg label { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#57534e; cursor:pointer; }
+.prb-cfg input[type=checkbox] { width:auto !important; margin:0; }
+.prb-cfg input[type=time] { width:auto !important; margin:0; height:32px; border:1px solid #e7e5e4; border-radius:8px; padding:0 8px; font-family:'DM Mono',monospace; font-size:13px; background:#fff; }
+.prb-cfg button { height:32px; padding:0 12px; border-radius:8px; border:1px solid #ea580c; background:#fff; color:#ea580c; font-weight:700; font-size:12px; cursor:pointer; font-family:inherit; }
+.prb-cfg button:hover { background:#fff1e6; }
+.prb-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:4px 2px 14px; }
+.prb-toolbar .cxb-filtros { display:flex; gap:10px; flex-wrap:wrap; }
+
+.prb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; margin-bottom:24px; }
+.prb-card { background:#fff; border:1px solid #ece9e5; border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s, border-color .18s; }
+.prb-card:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(28,25,23,.10); border-color:#fdba74; }
+.prb-thumb { position:relative; aspect-ratio:2 / 1; background:#f5f4f2; overflow:hidden; border-bottom:1px solid #f0eeeb; }
+.prb-thumb img { width:100%; height:100%; object-fit:cover; object-position:left top; display:block; }
+.prb-thumb .prb-zoom { position:absolute; right:8px; bottom:8px; width:30px; height:30px; border-radius:8px; background:rgba(28,25,23,.72); color:#fff; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .15s; }
+.prb-thumb .prb-zoom svg { width:15px; height:15px; }
+.prb-card:hover .prb-zoom { opacity:1; }
+.prb-info { padding:11px 14px 13px; display:flex; flex-direction:column; gap:5px; }
+.prb-l1 { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.prb-dia { font-family:'Sora',sans-serif; font-weight:800; font-size:15px; color:#1c1917; }
+.prb-dia span { font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:12px; color:#a8a29e; margin-left:4px; text-transform:capitalize; }
+.prb-tag { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; white-space:nowrap; }
+.prb-tag.auto { background:#dcfce7; color:#166534; }
+.prb-tag.manual { background:#e0e7ff; color:#3730a3; }
+.prb-tag.atraso { background:#fef3c7; color:#92400e; }
+.prb-saldo { font-family:'DM Mono',monospace; font-size:15px; font-weight:500; color:#16a34a; }
+.prb-saldo.neg { color:#dc2626; }
+.prb-meta { font-size:11.5px; color:#a8a29e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prb-card.vazio { cursor:default; background:#fcfbfa; border-style:dashed; }
+.prb-card.vazio:hover { transform:none; box-shadow:none; border-color:#e7e5e4; }
+.prb-card.vazio .prb-thumb { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#c4bfba; font-size:12px; font-weight:600; background:repeating-linear-gradient(135deg,#faf9f7 0 10px,#f5f4f2 10px 20px); }
+.prb-card.vazio .prb-thumb svg { width:26px; height:26px; }
+.prb-card.agendado .prb-thumb { color:#d97706; }
+.prb-vazio-geral { grid-column:1 / -1; text-align:center; padding:48px 20px; color:#a8a29e; background:#fff; border:1px dashed #e7e5e4; border-radius:14px; }
+.prb-vazio-geral div { font-size:34px; margin-bottom:6px; }
+
+/* Visualizador (lightbox) */
+.prb-lb { position:fixed; inset:0; z-index:9000; background:rgba(12,10,9,.82); display:none; align-items:center; justify-content:center; padding:24px; }
+.prb-lb.open { display:flex; }
+.prb-lb-box { background:#fff; border-radius:16px; width:min(1600px,100%); max-height:100%; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+.prb-lb-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid #f0eeeb; flex-wrap:wrap; }
+.prb-lb-tit { font-family:'Sora',sans-serif; font-weight:800; font-size:16px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.prb-lb-tit small { font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:12px; color:#a8a29e; }
+.prb-lb-acts { display:flex; gap:6px; align-items:center; }
+.prb-lb-acts button { height:34px; min-width:34px; padding:0 11px; border-radius:9px; border:1px solid #e7e5e4; background:#fff; color:#1c1917; font-weight:700; font-size:12.5px; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; }
+.prb-lb-acts button:hover:not(:disabled) { border-color:#ea580c; color:#ea580c; }
+.prb-lb-acts button:disabled { opacity:.35; cursor:default; }
+.prb-lb-acts button.del:hover { border-color:#dc2626; color:#dc2626; }
+.prb-lb-acts svg { width:15px; height:15px; }
+.prb-lb-body { overflow:auto; background:#faf9f7; flex:1; min-height:0; position:relative; }
+.prb-lb-body img { display:block; width:100%; height:auto; }
+.prb-lb-carregando { position:absolute; top:12px; left:50%; transform:translateX(-50%); background:rgba(28,25,23,.8); color:#fff; font-size:12px; font-weight:600; padding:6px 12px; border-radius:20px; }
+.prb-lb-contas { display:flex; flex-wrap:wrap; gap:6px 16px; padding:10px 16px; border-top:1px solid #f0eeeb; font-size:12px; color:#57534e; }
+.prb-lb-contas span b { font-family:'DM Mono',monospace; font-weight:500; color:#16a34a; margin-left:4px; }
+.prb-lb-contas span b.neg { color:#dc2626; }
+@media (max-width:700px) { .prb-lb { padding:8px; } }
+
 /* ══════════ BANCOS / CAIXAS — layout profissional (cxb-*) ══════════ */
-#page-bancos .cxb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-#page-bancos .cxb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#page-bancos .cxb-head, .prb-stage .cxb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+#page-bancos .cxb-head .page-title, .prb-stage .cxb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .cxb-pill { display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:20px; font-size:11.5px; font-weight:700; background:#f5f5f4; color:#57534e; border:1px solid #e7e5e4; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:0; }
 .cxb-pill i { width:7px; height:7px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.15); }
 .cxb-head-acts { display:flex; gap:8px; flex-wrap:wrap; }
@@ -2253,10 +2402,14 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
         <span>Contas a Pagar</span>
         <span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
-      <div class="nav-group-items" id="grp-pagar" style="max-height:660px">
+      <div class="nav-group-items" id="grp-pagar" style="max-height:720px">
         <div class="nav-sub-item" onclick="showPage('bancos')" id="nav-bancos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           Bancos / Caixas
+        </div>
+        <div class="nav-sub-item" onclick="showPage('prints-bancos')" id="nav-prints-bancos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Prints diários (Bancos)
         </div>
         <div class="nav-sub-item" onclick="showPage('transferencias')" id="nav-transferencias">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
@@ -3646,6 +3799,49 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
           </div>
         </div>
         <div id="fluxo-banco-wrap"></div>
+      </div>
+    </div>
+
+
+    <!-- ══ PRINTS DIÁRIOS — BANCOS / CAIXAS ══ -->
+    <div class="page" id="page-prints-bancos">
+      <div class="prb-head">
+        <div>
+          <div class="page-title">Prints diários · Bancos <span class="cxb-pill"><i></i><span id="prb-pill">Automático às 07:00</span></span></div>
+          <div class="page-sub" style="margin-bottom:0">Uma foto da tela Bancos / Caixas por dia, tirada sozinha no horário agendado. Clique na miniatura para ampliar.</div>
+        </div>
+        <div class="prb-head-acts">
+          <button class="cxb-btn-sec" onclick="showPage('bancos')" title="Abrir a tela Bancos / Caixas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Ver tela ao vivo</button>
+          <button class="btn-novo" id="prb-btn-agora" onclick="prbTirarAgora()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Tirar print agora
+          </button>
+        </div>
+      </div>
+
+      <div class="prb-stats" id="prb-stats"></div>
+
+      <div class="prb-toolbar">
+        <div class="cxb-sec-tit">Últimos 30 dias <small id="prb-qtd"></small></div>
+        <div class="cxb-sec-sub">Os prints com mais de 30 dias são apagados sozinhos</div>
+      </div>
+      <div class="prb-grid" id="prb-grid"></div>
+
+      <!-- Visualizador -->
+      <div class="prb-lb" id="prb-lb" onclick="if(event.target===this)prbFechar()">
+        <div class="prb-lb-box">
+          <div class="prb-lb-head">
+            <div class="prb-lb-tit" id="prb-lb-tit"></div>
+            <div class="prb-lb-acts">
+              <button type="button" id="prb-lb-ant" onclick="prbNavegar(1)" title="Dia anterior (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button type="button" id="prb-lb-prox" onclick="prbNavegar(-1)" title="Dia seguinte (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button type="button" onclick="prbBaixar()" title="Baixar a imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Baixar</button>
+              <button type="button" class="del" id="prb-lb-del" onclick="prbExcluir()" title="Excluir este print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+              <button type="button" onclick="prbFechar()" title="Fechar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+            </div>
+          </div>
+          <div class="prb-lb-body" id="prb-lb-body"><img id="prb-lb-img" alt="Print da tela Bancos / Caixas"></div>
+          <div class="prb-lb-contas" id="prb-lb-contas"></div>
+        </div>
       </div>
     </div>
 
@@ -5171,19 +5367,57 @@ body:has(#modal-bk-dia.open) #fab-wrap, body:has(#modal-bk-dia.open) #fab-lanc, 
 <div class="modal-overlay" id="modal-avisos">
   <div class="modal">
     <div class="av-head">
-      <div>
-        <h2><span class="av-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>Avisos de vencimento</h2>
-        <div class="av-sub" id="av-sub"></div>
+      <div class="av-head-l">
+        <span class="av-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <div>
+          <h2>Avisos de vencimento</h2>
+          <div class="av-sub"><span id="av-sub"></span><span class="av-live" title="A lista se atualiza sozinha ao pagar, editar ou excluir">Ao vivo</span></div>
+        </div>
       </div>
-      <div class="av-head-ctrl">
-        <input type="text" id="av-busca" placeholder="Buscar fornecedor ou cliente..." oninput="renderAvisosVencimento()" />
-        <select id="av-dias" onchange="renderAvisosVencimento()"><option value="7">Próximos 7 dias</option><option value="15">Próximos 15 dias</option><option value="30">Próximos 30 dias</option></select>
-        <button class="av-x" onclick="closeModal('modal-avisos')" title="Fechar">×</button>
+      <div class="av-head-r">
+        <button class="av-x" onclick="closeModal('modal-avisos')" title="Fechar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="av-toolbar">
+      <div class="av-search" id="av-search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="av-busca" placeholder="Buscar fornecedor, cliente ou NF..." oninput="_avBuscaInput()" autocomplete="off" />
+        <button class="av-clr" type="button" onclick="_avLimparBusca()" title="Limpar busca">×</button>
+      </div>
+      <div class="av-seg" id="av-seg">
+        <button type="button" data-m="hoje" onclick="_avSetModo('hoje')">Hoje</button>
+        <button type="button" data-m="7" onclick="_avSetModo('7')">7 dias</button>
+        <button type="button" data-m="15" onclick="_avSetModo('15')">15 dias</button>
+        <button type="button" data-m="30" onclick="_avSetModo('30')">30 dias</button>
+        <button type="button" data-m="mes" onclick="_avSetModo('mes')">Este mês</button>
+        <button type="button" data-m="data" onclick="_avSetModo('data')">Data específica</button>
+        <button type="button" data-m="intervalo" onclick="_avSetModo('intervalo')">Intervalo</button>
+      </div>
+      <div class="av-datas" id="av-datas-data">
+        <span>Dia</span>
+        <input type="date" id="av-data" onchange="_avDataChange()" />
+      </div>
+      <div class="av-datas" id="av-datas-int">
+        <span>De</span>
+        <input type="date" id="av-de" onchange="_avDataChange()" />
+        <span class="av-arrow">→</span>
+        <span>Até</span>
+        <input type="date" id="av-ate" onchange="_avDataChange()" />
+      </div>
+      <span class="av-erro" id="av-erro"></span>
+      <div class="av-tb-r">
+        <span class="av-chip-per" id="av-chip-per"></span>
+        <button class="av-tb-btn" type="button" onclick="_avExportarCSV()" title="Exporta as parcelas filtradas (planilha CSV)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Exportar</button>
       </div>
     </div>
     <div class="av-body" id="av-corpo"></div>
     <div class="av-foot">
-      <span class="av-dica">✓ Marcar pago/recebido &nbsp;·&nbsp; ✎ Editar &nbsp;·&nbsp; 🗑 Excluir — a lista se atualiza sozinha.</span>
+      <span class="av-dica">
+        <span><i class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></i>Marcar pago/recebido</span>
+        <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i>Editar</span>
+        <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></i>Excluir</span>
+        <span>Clique em “Vencimento” ou “Valor” para ordenar.</span>
+      </span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-secondary" id="av-btn-pagar" onclick="closeModal('modal-avisos');showPage('apagar')">Abrir Contas a Pagar</button>
         <button class="btn btn-secondary" id="av-btn-receber" onclick="closeModal('modal-avisos');showPage('areceber')">Abrir Contas a Receber</button>
@@ -5935,6 +6169,7 @@ const BRAND_LOGO_DATA_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArwAA
 const PAGES_CONFIG = [
   { id:'dashboard',         label:'Dashboard',           grupo:'geral'   },
   { id:'bancos',            label:'Bancos / Caixas',     grupo:'pagar'   },
+  { id:'prints-bancos',     label:'Prints diários (Bancos)', grupo:'pagar' },
   { id:'transferencias',    label:'Transferência entre Contas', grupo:'pagar' },
   { id:'analise-extrato',   label:'Análise de Extrato Financeiro', grupo:'pagar' },
   { id:'fluxo-futuro',      label:'Fluxo de Caixa Futuro',grupo:'pagar'  },
@@ -6558,6 +6793,7 @@ function showPage(p) {
   if (p === 'pagas')          renderPagas();
   if (p === 'cartoes')        ccAbrirPagina();
   if (p === 'bancos')         { renderBancos(); renderFluxoBancoDiario(); }
+  if (p === 'prints-bancos')  renderPrintsBancos();
   if (p === 'transferencias') { populateTransfSelects(); renderTransferencias(); }
   if (p === 'analise-extrato') aeInit();
   if (p === 'fluxo-futuro')   renderFluxoFuturo();
@@ -6608,6 +6844,7 @@ function renderPaginaAtual() {
   if (p === 'pagas')          renderPagas();
   if (p === 'cartoes')        ccAbrirPagina();
   if (p === 'bancos')         { renderBancos(); renderFluxoBancoDiario(); }
+  if (p === 'prints-bancos')  renderPrintsBancos();
   if (p === 'transferencias') { populateTransfSelects(); renderTransferencias(); }
   if (p === 'analise-extrato') aeInit();
   if (p === 'fluxo-futuro')   renderFluxoFuturo();
@@ -10674,7 +10911,7 @@ async function backupLancamentos() {
     return;
   }
   const agora = new Date();
-  const stamp = agora.toISOString().slice(0,19).replace(/[:T]/g,'-');
+  const stamp = _dataLocalISO(agora) + '-' + [agora.getHours(), agora.getMinutes(), agora.getSeconds()].map(n => String(n).padStart(2,'0')).join('-');
   const nomeArquivo = `backup-financeiro-${stamp}.json`;
   const conteudo = { geradoEm: agora.toISOString(), lancamentos: pagar, lancreceber: receber };
   const blob = new Blob([JSON.stringify(conteudo, null, 2)], { type: 'application/json' });
@@ -18142,6 +18379,513 @@ function bkVerFluxo(id) {
   if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ══════════════════════════════════════════════════════════════════════
+// PRINTS DIÁRIOS — BANCOS / CAIXAS
+// ----------------------------------------------------------------------
+// Todo dia, no horário agendado (padrão 07:00), o sistema tira uma foto
+// da tela Bancos / Caixas e guarda no Supabase, na tabela `config`
+// (não precisa criar tabela nova):
+//   print_banco_min:AAAA-MM-DD → miniatura + resumo dos saldos (leve; é o
+//                                que a galeria carrega)
+//   print_banco:AAAA-MM-DD     → imagem em tamanho real (só é baixada
+//                                quando alguém abre o print)
+//   print_banco_cfg            → { ativo, hora, desde }
+//
+// Como é um sistema web, a foto só pode ser tirada por um navegador que
+// esteja com o sistema aberto. Funciona assim:
+//   • se o sistema estiver aberto em algum computador às 07:00, o print
+//     é tirado às 07:00 (verificação a cada minuto);
+//   • se ninguém estiver com ele aberto, o print do dia é tirado assim que
+//     o primeiro usuário entrar — e fica marcado com o horário real e a
+//     etiqueta "atrasado".
+// Só 1 print por dia: o primeiro computador que tirar grava; os demais
+// veem que já existe e não repetem.
+// Ficam guardados SEMPRE só os últimos 30 dias: a cada print novo (e uma
+// vez por dia) os mais antigos são apagados do banco de dados.
+// Os prints NÃO entram no backup automático (deixariam o arquivo enorme).
+// ══════════════════════════════════════════════════════════════════════
+const PRB_MIN_KEY  = 'print_banco_min:';
+const PRB_FULL_KEY = 'print_banco:';
+const PRB_CFG_KEY  = 'print_banco_cfg';
+const PRB_LARGURA  = 1560;   // largura da foto em tamanho real (px)
+const PRB_MINI     = 540;    // largura da miniatura (px)
+const PRB_ATRASO_MIN = 30;   // minutos de tolerância antes de marcar "atrasado"
+const PRB_DIAS_GUARDAR = 30; // quantos dias de prints ficam no banco de dados
+const PRB_DIAS_SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+
+var prbCfg = { ativo: true, hora: '07:00', desde: null };
+var _prbCfgOk = false;
+var _prbRodando = false;
+var _prbTimer = null;
+var _prbFeitoEm = null;       // dia já confirmado com print (evita consultar o servidor toda hora)
+var _prbLimpezaEm = null;     // dia em que a limpeza dos antigos já rodou
+var _prbEsperaAte = 0;        // depois de uma falha, espera um pouco antes de tentar de novo
+var _prbLista = [];           // prints exibidos na galeria (mais novo primeiro)
+var _prbLbIdx = -1;
+var _prbFullCache = {};
+var _prbRenderSeq = 0;
+var _h2cPromise = null;
+
+// ── Funções de apoio deste sistema ───────────────────────────────────
+var _prbCargaEm = Date.now();     // quando os dados foram carregados do Supabase
+var _prbUltimoUso = 0;            // último clique/tecla do usuário
+['keydown', 'mousedown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { _prbUltimoUso = Date.now(); }, true));
+
+// Grava (cria ou atualiza) uma chave da tabela config
+async function _prbGravarCfg(key, valor) {
+  const value = JSON.stringify(valor);
+  const ex = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(key)}&select=id`);
+  if (ex === null) return false;
+  if (ex.length) return !!(await sbFetch('config', 'PATCH', { value }, `?key=eq.${encodeURIComponent(key)}`));
+  return !!(await sbFetch('config', 'POST', { id: uid(), key, value }));
+}
+
+// Lê várias chaves da config (paginado). filtro ex.: 'key=like.print_banco_min:*'
+async function _prbFetchCfg(filtro, ordem) {
+  const out = [];
+  for (let off = 0; ; off += 1000) {
+    const lote = await sbFetch('config', 'GET', null, `?${filtro}${ordem ? '&order=' + ordem : ''}&limit=1000&offset=${off}`);
+    if (lote === null) return off ? out : null;
+    out.push(...lote);
+    if (lote.length < 1000) return out;
+  }
+}
+
+// Aviso pequeno no canto da tela, some sozinho
+function _prbAviso(texto) {
+  const el = document.createElement('div');
+  el.textContent = texto;
+  el.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;background:#1c1917;color:#fff;font-size:13px;font-weight:600;padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:inherit;transition:opacity .4s;';
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 450); }, 4500);
+}
+
+function _prbErro() { const d = typeof sbErroDetalhe === 'function' ? sbErroDetalhe() : ''; return d ? '\n\n' + d : ''; }
+
+function _prbHoje() { return _dataLocalISO(new Date()); }
+function _prbHM(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function _prbMin(hm) { const p = String(hm || '00:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function _prbAddDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return _dataLocalISO(d); }
+// Primeiro dia que ainda fica guardado (hoje e os 29 dias anteriores)
+function _prbPrimeiroDia() { return _prbAddDias(_prbHoje(), -(PRB_DIAS_GUARDAR - 1)); }
+function _prbDiaSem(iso) { return PRB_DIAS_SEM[new Date(iso + 'T12:00:00').getDay()]; }
+
+function ensureHtml2Canvas() {
+  if (window.html2canvas) return Promise.resolve(true);
+  if (_h2cPromise) return _h2cPromise;
+  _h2cPromise = new Promise(resolve => {
+    const tag = document.createElement('script');
+    tag.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    tag.onload = () => resolve(!!window.html2canvas);
+    tag.onerror = () => { _h2cPromise = null; resolve(false); };
+    document.head.appendChild(tag);
+  });
+  return _h2cPromise;
+}
+
+// Quem pode ver a galeria e disparar o print automático
+function _prbPodeUsar() {
+  if (!currentUser) return false;
+  if (currentUser.role === 'admin') return true;
+  const p = currentUser.pages || [];
+  return p.includes('prints-bancos') || p.includes('bancos');
+}
+function _prbAdmin() { return !!(currentUser && currentUser.role === 'admin'); }
+
+async function carregarPrbCfg() {
+  const rows = await sbFetch('config', 'GET', null, `?key=eq.${PRB_CFG_KEY}&limit=1`);
+  if (rows === null) return false;
+  if (rows.length) { try { Object.assign(prbCfg, JSON.parse(rows[0].value) || {}); } catch (e) {} }
+  if (!prbCfg.desde) {           // primeira vez: a galeria começa a contar a partir de hoje
+    prbCfg.desde = _prbHoje();
+    await _prbGravarCfg(PRB_CFG_KEY, prbCfg);
+  }
+  _prbCfgOk = true;
+  return true;
+}
+
+async function _prbLerResumo(dia) {
+  const rows = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(PRB_MIN_KEY + dia)}&limit=1`);
+  if (rows === null) return null;               // sem conexão
+  if (!rows.length) return false;               // não existe
+  try { return JSON.parse(rows[0].value); } catch (e) { return false; }
+}
+
+// ── Gera a imagem ─────────────────────────────────────────────────────
+// Redesenha a tela Bancos / Caixas com os dados atuais, monta uma cópia
+// dela fora da área visível (o usuário não vê nada piscar) e fotografa.
+async function prbGerarImagem() {
+  if (!(await ensureHtml2Canvas())) throw new Error('Não foi possível carregar o gerador de imagens (html2canvas). Verifique a internet.');
+  if (!db.bancos || !db.bancos.length) throw new Error('Nenhuma conta cadastrada em Bancos / Caixas.');
+  renderBancos();
+  const pg = document.getElementById('page-bancos');
+  const partes = ['.cxb-head', '#cxb-hero', '.cxb-sec-head', '#bancos-list']
+    .map(s => pg.querySelector(s)).filter(Boolean);
+  const agora = new Date();
+  const stage = document.createElement('div');
+  stage.className = 'prb-stage';
+  const carimbo = `<div class="prb-carimbo"><span><i class="prb-carimbo-dot"></i><b>Print diário · Bancos / Caixas</b></span>`
+    + `<span>${PRB_DIAS_SEM[agora.getDay()]}, ${fmtDate(_prbHoje())} às <b>${_prbHM(agora)}</b> · ${_bkEsc(empresaNome(empresaAtual()))}</span></div>`;
+  const tmp = document.createElement('div');
+  partes.forEach(el => tmp.appendChild(el.cloneNode(true)));
+  // ids de HTML não podem se repetir na página; os gradientes dos gráficos
+  // (SVG) ganham um prefixo para não colidirem com os da tela original.
+  tmp.querySelectorAll('[id]').forEach(el => { if (!el.closest('svg')) el.removeAttribute('id'); });
+  tmp.querySelectorAll('[onclick]').forEach(el => el.removeAttribute('onclick'));
+  stage.innerHTML = carimbo + tmp.innerHTML.replace(/\b(bk[gs]\d+)/g, 'prb_$1');
+  const grid = stage.querySelector('.cxb-grid');
+  // Até 5 contas por linha (com 1 a 4 contas, os cartões mantêm o tamanho normal)
+  const cols = Math.max(4, Math.min(db.bancos.length, 5));
+  if (grid) grid.style.cssText = `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:14px;margin-bottom:22px;`;
+  const hero = stage.querySelector('.cxb-hero');
+  if (hero) hero.style.display = '';
+  document.body.appendChild(stage);
+  try {
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    const canvas = await window.html2canvas(stage, {
+      backgroundColor: '#faf9f7',
+      scale: 1,
+      logging: false,
+      useCORS: true,
+      windowWidth: PRB_LARGURA + 200,
+      windowHeight: Math.max(900, stage.scrollHeight + 100),
+      // Clona só o palco (e os estilos), não o sistema inteiro — fica bem mais rápido
+      ignoreElements: el => el.parentNode === document.body && el !== stage && !/^(STYLE|LINK)$/.test(el.tagName),
+      onclone: (doc, el) => { el.style.left = '0px'; }
+    });
+    return {
+      full: canvas.toDataURL('image/jpeg', 0.82),
+      mini: _prbReduzir(canvas, PRB_MINI, 0.74),
+      largura: canvas.width, altura: canvas.height,
+      hora: _prbHM(agora)
+    };
+  } finally {
+    stage.remove();
+  }
+}
+
+function _prbReduzir(canvas, larg, q) {
+  // Reduz em etapas de no máximo 2x: a miniatura fica bem mais nítida
+  let src = canvas;
+  while (src.width / 2 > larg) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(src.width / 2); c.height = Math.round(src.height / 2);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    src = c;
+  }
+  const out = document.createElement('canvas');
+  out.width = larg; out.height = Math.round(canvas.height * larg / canvas.width);
+  const ctx = out.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(src, 0, 0, out.width, out.height);
+  return out.toDataURL('image/jpeg', q);
+}
+
+async function prbCapturarESalvar(origem) {
+  const dia = _prbHoje();
+  const img = await prbGerarImagem();
+  const contas = db.bancos.map(b => ({ nome: b.nome, saldo: Math.round((getBancoSaldo(b) || 0) * 100) / 100 }));
+  const total = Math.round(contas.reduce((s, c) => s + c.saldo, 0) * 100) / 100;
+  const meta = {
+    dia, hora: img.hora, origem,
+    atrasado: origem === 'auto' && (_prbMin(img.hora) - _prbMin(prbCfg.hora)) > PRB_ATRASO_MIN,
+    por: currentUser ? (currentUser.nome || currentUser.user || '') : '',
+    empresa: empresaNome(empresaAtual()),
+    total, contas,
+    largura: img.largura, altura: img.altura,
+    mini: img.mini
+  };
+  // Grava primeiro a imagem grande; o resumo (que marca o dia como "feito")
+  // só depois, para nunca ficar uma miniatura sem a foto correspondente.
+  const okFull = await _prbGravarCfg(PRB_FULL_KEY + dia, { dia, img: img.full });
+  if (!okFull) throw new Error('Falha ao gravar a imagem no servidor.' + _prbErro());
+  const okMin = await _prbGravarCfg(PRB_MIN_KEY + dia, meta);
+  if (!okMin) throw new Error('Falha ao gravar o resumo do print no servidor.' + _prbErro());
+  _prbFullCache[dia] = img.full;
+  _prbFeitoEm = dia;
+  try { await prbLimparAntigos(); _prbLimpezaEm = dia; } catch (e) { console.warn('[PRINT BANCOS] Limpeza:', e); }
+  return meta;
+}
+
+// ── Mantém só os últimos 30 dias ──────────────────────────────────────
+async function prbLimparAntigos() {
+  const rows = await _prbFetchCfg('key=like.print_banco*:*&select=key');
+  if (!rows) return 0;
+  const limite = _prbPrimeiroDia();
+  const velhos = rows.map(r => r.key).filter(k => {
+    const dia = k.split(':')[1] || '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia < limite;
+  });
+  // Apaga primeiro a imagem grande e depois a miniatura de cada dia
+  velhos.sort((a, b) => (a.startsWith(PRB_FULL_KEY) ? 0 : 1) - (b.startsWith(PRB_FULL_KEY) ? 0 : 1));
+  let n = 0;
+  for (const k of velhos) {
+    if (await sbFetch('config', 'DELETE', null, `?key=eq.${encodeURIComponent(k)}`)) n++;
+    delete _prbFullCache[k.split(':')[1]];
+  }
+  if (n) console.log(`[PRINT BANCOS] ${n} registro(s) com mais de ${PRB_DIAS_GUARDAR} dias apagado(s).`);
+  return n;
+}
+
+// ── Agendador ─────────────────────────────────────────────────────────
+async function verificarPrintBancos() {
+  if (_prbRodando || !_prbPodeUsar() || Date.now() < _prbEsperaAte) return;
+  if (!_prbCfgOk && !(await carregarPrbCfg())) return;
+  const dia = _prbHoje();
+  if (_prbLimpezaEm !== dia) {          // uma vez por dia, mesmo com o automático desligado
+    _prbLimpezaEm = dia;
+    prbLimparAntigos().catch(e => console.warn('[PRINT BANCOS] Limpeza:', e));
+  }
+  if (!prbCfg.ativo) return;
+  if (_prbFeitoEm === dia) return;
+  if (_prbMin(_prbHM(new Date())) < _prbMin(prbCfg.hora)) return;
+  if (!db.bancos || !db.bancos.length) return;
+  _prbRodando = true;
+  try {
+    let tem = await _prbLerResumo(dia);
+    if (tem === null) return;                       // sem conexão: tenta no próximo minuto
+    if (tem) { _prbFeitoEm = dia; return; }
+    // Garante dados atualizados antes da foto
+    // (se o sistema ficou aberto desde ontem, recarrega do Supabase — mas só
+    // se ninguém estiver mexendo nele agora, para não atrapalhar quem digita)
+    if (Date.now() - _prbCargaEm > 30 * 60 * 1000 && (document.hidden || Date.now() - _prbUltimoUso > 2 * 60 * 1000)) {
+      await loadAllData();
+      _prbCargaEm = Date.now();
+      renderPaginaAtual();
+    }
+    tem = await _prbLerResumo(dia);                 // outro computador pode ter tirado nesse meio tempo
+    if (tem === null) return;
+    if (tem) { _prbFeitoEm = dia; return; }
+    const meta = await prbCapturarESalvar('auto');
+    _prbAviso(`📸 Print diário dos bancos salvo (${meta.hora}).`);
+    if (paginaVisivel('prints-bancos')) renderPrintsBancos();
+  } catch (e) {
+    console.error('[PRINT BANCOS] Falha no print automático:', e);
+    _prbEsperaAte = Date.now() + 10 * 60 * 1000;   // tenta de novo em 10 min
+  } finally {
+    _prbRodando = false;
+  }
+}
+
+function iniciarPrintsBancos() {
+  _prbCargaEm = Date.now();          // os dados acabaram de ser carregados no login
+  if (_prbTimer) return;
+  setTimeout(() => verificarPrintBancos(), 8000);
+  _prbTimer = setInterval(() => verificarPrintBancos(), 60 * 1000);
+}
+
+// ── Botão "Tirar print agora" ─────────────────────────────────────────
+async function prbTirarAgora() {
+  if (_prbRodando) { alert('Já tem um print sendo gerado. Aguarde alguns segundos.'); return; }
+  const dia = _prbHoje();
+  const btn = document.getElementById('prb-btn-agora');
+  const ex = await _prbLerResumo(dia);
+  if (ex && !confirm(`Já existe o print de hoje (${ex.hora}).\n\nSubstituir pelo de agora?`)) return;
+  _prbRodando = true;
+  const txt = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Gerando print…'; }
+  try {
+    if (!_prbCfgOk) await carregarPrbCfg();
+    const meta = await prbCapturarESalvar('manual');
+    _prbAviso(`📸 Print salvo (${meta.hora}).`);
+    await renderPrintsBancos();
+  } catch (e) {
+    console.error('[PRINT BANCOS]', e);
+    alert('Não foi possível tirar o print.\n\n' + ((e && e.message) || e));
+  } finally {
+    _prbRodando = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = txt; }
+  }
+}
+
+async function prbSalvarCfg() {
+  if (!_prbAdmin()) return;
+  const ativo = document.getElementById('prb-cfg-ativo');
+  const hora = document.getElementById('prb-cfg-hora');
+  prbCfg.ativo = !!(ativo && ativo.checked);
+  if (hora && /^\d{2}:\d{2}$/.test(hora.value)) prbCfg.hora = hora.value;
+  const ok = await _prbGravarCfg(PRB_CFG_KEY, prbCfg);
+  if (!ok) { alert('Não foi possível salvar o agendamento.' + _prbErro()); return; }
+  _prbFeitoEm = null; _prbEsperaAte = 0;
+  _prbAviso(prbCfg.ativo ? `✅ Print automático todo dia às ${prbCfg.hora}.` : 'Print automático desligado.');
+  renderPrintsBancos();
+}
+
+// ── Tela / galeria ────────────────────────────────────────────────────
+async function renderPrintsBancos() {
+  const grid = document.getElementById('prb-grid');
+  if (!grid) return;
+  const seq = ++_prbRenderSeq;
+  grid.innerHTML = '<div class="prb-vazio-geral"><div>⏳</div>Carregando prints…</div>';
+  if (!_prbCfgOk) await carregarPrbCfg();
+  const rows = await _prbFetchCfg(`key=like.${PRB_MIN_KEY}*`, 'key.desc');
+  if (seq !== _prbRenderSeq) return;
+  if (rows === null) { grid.innerHTML = '<div class="prb-vazio-geral"><div>⚠️</div>Não foi possível carregar os prints. Verifique a conexão.</div>'; return; }
+
+  const hoje = _prbHoje(), agoraMin = _prbMin(_prbHM(new Date()));
+  const primeiro = _prbPrimeiroDia();
+  const porDia = {};
+  rows.forEach(r => { try { const m = JSON.parse(r.value); if (m && m.dia && m.dia >= primeiro && m.dia <= hoje) porDia[m.dia] = m; } catch (e) {} });
+  const desde = prbCfg.desde || hoje;
+
+  // Um cartão por dia, de hoje até 30 dias atrás (ou até o dia em que os
+  // prints começaram). Dia sem print aparece tracejado.
+  _prbLista = [];
+  const cards = [];
+  let possiveis = 0;
+  for (let iso = hoje; iso >= primeiro; iso = _prbAddDias(iso, -1)) {
+    const m = porDia[iso];
+    if (m) { _prbLista.push(m); cards.push(_prbCardHtml(m, _prbLista.length - 1)); }
+    if (!m && iso < desde) continue;
+    if (m || !(iso === hoje && agoraMin < _prbMin(prbCfg.hora))) possiveis++;
+    if (!m) cards.push(_prbCardVazio(iso, iso === hoje));
+  }
+  const qtd = _prbLista.length;
+  document.getElementById('prb-qtd').textContent = `· ${qtd} print${qtd === 1 ? '' : 's'} guardado${qtd === 1 ? '' : 's'}`;
+  grid.innerHTML = cards.length ? cards.join('')
+    : '<div class="prb-vazio-geral"><div>📷</div><b>Nenhum print ainda.</b></div>';
+
+  const pill = document.getElementById('prb-pill');
+  if (pill) pill.textContent = prbCfg.ativo ? `Automático às ${prbCfg.hora}` : 'Automático desligado';
+  _prbRenderStats(porDia[hoje], qtd, possiveis);
+}
+
+function _prbRenderStats(mHoje, qtd, possiveis) {
+  const el = document.getElementById('prb-stats');
+  if (!el) return;
+  const admin = _prbAdmin();
+  const agend = admin
+    ? `<div class="prb-cfg">
+         <label><input type="checkbox" id="prb-cfg-ativo" ${prbCfg.ativo ? 'checked' : ''}> Ligado</label>
+         <input type="time" id="prb-cfg-hora" value="${_bkEsc(prbCfg.hora)}">
+         <button type="button" onclick="prbSalvarCfg()">Salvar</button>
+       </div>`
+    : `<small>Configurado pelo administrador</small>`;
+  let hojeB, hojeS;
+  if (mHoje) {
+    hojeB = `<b class="ok">✓ Tirado às ${_bkEsc(mHoje.hora)}</b>`;
+    hojeS = `<small>Saldo consolidado: <b style="color:${mHoje.total < 0 ? '#dc2626' : '#16a34a'}">${fmtBRL(mHoje.total)}</b></small>`;
+  } else if (!prbCfg.ativo) {
+    hojeB = `<b class="off">Sem print</b>`; hojeS = `<small>Automático desligado — use “Tirar print agora”</small>`;
+  } else if (_prbMin(_prbHM(new Date())) < _prbMin(prbCfg.hora)) {
+    hojeB = `<b class="esp">Agendado para ${_bkEsc(prbCfg.hora)}</b>`; hojeS = `<small>O sistema precisa estar aberto em algum computador</small>`;
+  } else {
+    hojeB = `<b class="esp">Pendente</b>`; hojeS = `<small>Será tirado em instantes, com este sistema aberto</small>`;
+  }
+  const falt = Math.max(0, possiveis - qtd);
+  el.innerHTML = `
+    <div class="prb-st"><span>Agendamento</span><b class="${prbCfg.ativo ? '' : 'off'}">${prbCfg.ativo ? 'Todo dia às ' + _bkEsc(prbCfg.hora) : 'Desligado'}</b>${agend}</div>
+    <div class="prb-st"><span>Print de hoje</span>${hojeB}${hojeS}</div>
+    <div class="prb-st"><span>Últimos ${PRB_DIAS_GUARDAR} dias</span><b>${qtd} de ${Math.max(possiveis, qtd)} dia${Math.max(possiveis, qtd) === 1 ? '' : 's'}</b><small>${falt ? `${falt} dia${falt === 1 ? '' : 's'} sem print (sistema fechado no dia todo)` : 'Nenhum dia faltando ✓'} · mais antigos são apagados sozinhos</small></div>`;
+}
+
+function _prbTagHtml(m) {
+  if (m.origem === 'manual') return `<span class="prb-tag manual">Manual · ${_bkEsc(m.hora)}</span>`;
+  if (m.atrasado) return `<span class="prb-tag atraso" title="O sistema não estava aberto às ${_bkEsc(prbCfg.hora)}; o print foi tirado quando alguém entrou">Atrasado · ${_bkEsc(m.hora)}</span>`;
+  return `<span class="prb-tag auto">Auto · ${_bkEsc(m.hora)}</span>`;
+}
+
+function _prbCardHtml(m, idx) {
+  return `<div class="prb-card" onclick="prbAbrir(${idx})" title="Clique para ampliar">
+    <div class="prb-thumb"><img src="${m.mini}" alt="Print de ${fmtDate(m.dia)}" loading="lazy">
+      <span class="prb-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
+    <div class="prb-info">
+      <div class="prb-l1"><div class="prb-dia">${fmtDate(m.dia).slice(0, 5)}<span>${_prbDiaSem(m.dia)}</span></div>${_prbTagHtml(m)}</div>
+      <div class="prb-saldo ${m.total < 0 ? 'neg' : ''}">${fmtBRL(m.total)}</div>
+      <div class="prb-meta">${_bkEsc(m.empresa || 'Consolidado')} · ${(m.contas || []).length} contas${m.por ? ' · ' + _bkEsc(m.por) : ''}</div>
+    </div>
+  </div>`;
+}
+
+function _prbCardVazio(iso, ehHoje) {
+  const agendado = ehHoje && prbCfg.ativo;
+  const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+  return `<div class="prb-card vazio ${agendado ? 'agendado' : ''}">
+    <div class="prb-thumb">${ic}${agendado ? 'Aguardando ' + _bkEsc(prbCfg.hora) : 'Sem print'}</div>
+    <div class="prb-info">
+      <div class="prb-l1"><div class="prb-dia">${fmtDate(iso).slice(0, 5)}<span>${_prbDiaSem(iso)}</span></div></div>
+      <div class="prb-meta">${agendado ? 'Será tirado automaticamente hoje' : 'O sistema não foi aberto neste dia'}</div>
+    </div>
+  </div>`;
+}
+
+// ── Visualizador ──────────────────────────────────────────────────────
+async function prbAbrir(idx) {
+  const m = _prbLista[idx];
+  if (!m) return;
+  _prbLbIdx = idx;
+  const lb = document.getElementById('prb-lb');
+  const img = document.getElementById('prb-lb-img');
+  const body = document.getElementById('prb-lb-body');
+  document.getElementById('prb-lb-tit').innerHTML =
+    `${PRB_DIAS_SEM[new Date(m.dia + 'T12:00:00').getDay()]}, ${fmtDate(m.dia)} ${_prbTagHtml(m)}`
+    + `<small>${_bkEsc(m.empresa || 'Consolidado')}${m.por ? ' · por ' + _bkEsc(m.por) : ''}</small>`;
+  document.getElementById('prb-lb-contas').innerHTML =
+    `<span>Saldo consolidado <b class="${m.total < 0 ? 'neg' : ''}">${fmtBRL(m.total)}</b></span>`
+    + (m.contas || []).map(c => `<span>${_bkEsc(c.nome)} <b class="${c.saldo < 0 ? 'neg' : ''}">${fmtBRL(c.saldo)}</b></span>`).join('');
+  document.getElementById('prb-lb-ant').disabled = idx >= _prbLista.length - 1;
+  document.getElementById('prb-lb-prox').disabled = idx <= 0;
+  const del = document.getElementById('prb-lb-del');
+  if (del) del.style.display = _prbAdmin() ? '' : 'none';
+  lb.classList.add('open');
+  body.scrollTop = 0;
+  body.querySelectorAll('.prb-lb-carregando').forEach(x => x.remove());
+
+  // Mostra a miniatura na hora e troca pela imagem grande quando chegar
+  if (_prbFullCache[m.dia]) { img.src = _prbFullCache[m.dia]; return; }
+  img.src = m.mini;
+  const aviso = document.createElement('div');
+  aviso.className = 'prb-lb-carregando'; aviso.textContent = 'Carregando imagem em tamanho real…';
+  body.appendChild(aviso);
+  const rows = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(PRB_FULL_KEY + m.dia)}&limit=1`);
+  aviso.remove();
+  let full = null;
+  if (rows && rows.length) { try { full = JSON.parse(rows[0].value).img; } catch (e) {} }
+  if (full) _prbFullCache[m.dia] = full;
+  if (_prbLbIdx === idx && full) img.src = full;
+}
+
+function prbNavegar(passo) {
+  const n = _prbLbIdx + passo;
+  if (n >= 0 && n < _prbLista.length) prbAbrir(n);
+}
+
+function prbFechar() {
+  document.getElementById('prb-lb').classList.remove('open');
+  _prbLbIdx = -1;
+}
+
+function prbBaixar() {
+  const m = _prbLista[_prbLbIdx];
+  if (!m) return;
+  const a = document.createElement('a');
+  a.href = _prbFullCache[m.dia] || m.mini;
+  a.download = `print-bancos-${m.dia}.jpg`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function prbExcluir() {
+  const m = _prbLista[_prbLbIdx];
+  if (!m || !_prbAdmin()) return;
+  if (!confirm(`Excluir o print de ${fmtDate(m.dia)}?\n\nEssa ação não pode ser desfeita.`)) return;
+  const a = await sbFetch('config', 'DELETE', null, `?key=eq.${encodeURIComponent(PRB_FULL_KEY + m.dia)}`);
+  const b = await sbFetch('config', 'DELETE', null, `?key=eq.${encodeURIComponent(PRB_MIN_KEY + m.dia)}`);
+  if (!a || !b) { alert('Não foi possível excluir.' + _prbErro()); return; }
+  delete _prbFullCache[m.dia];
+  // Se apagou o de hoje, não tira outro sozinho agora (use "Tirar print agora")
+  if (m.dia === _prbHoje()) _prbFeitoEm = m.dia;
+  prbFechar();
+  renderPrintsBancos();
+}
+
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('prb-lb');
+  if (!lb || !lb.classList.contains('open')) return;
+  if (e.key === 'Escape') prbFechar();
+  else if (e.key === 'ArrowLeft') prbNavegar(1);
+  else if (e.key === 'ArrowRight') prbNavegar(-1);
+});
+
 function renderBancos() {
   const el = document.getElementById('bancos-list');
   if (!el) return;
@@ -20073,20 +20817,65 @@ function _avDias(d) {
   return Math.round((Date.UTC(y, m - 1, dd) - Date.UTC(ty, tm - 1, td)) / 86400000);
 }
 const _avAba = { pagar: 'atr', receber: 'atr' };
-let _avTimer = null, _avSig = '';
+const _avOrd = { pagar: { k: 'venc', dir: 1 }, receber: { k: 'venc', dir: 1 } };
+let _avTimer = null, _avSig = '', _avUltimo = null;
+// Filtro de período: 'hoje' | '7' | '15' | '30' | 'mes' | 'data' | 'intervalo'
+const _avFiltro = (() => {
+  const base = { modo: '7', data: '', de: '', ate: '' };
+  try { const s = JSON.parse(localStorage.getItem('av_filtro') || 'null'); if (s && s.modo) return Object.assign(base, { modo: s.modo }); } catch (e) {}
+  return base;
+})();
+function _avSomaDias(iso, n) { const [y, m, d] = iso.split('-').map(Number); return _dataLocalISO(new Date(y, m - 1, d + n)); }
+function _avFmtCurta(iso) { const [y, m, d] = iso.split('-'); return `${d}/${m}`; }
+const _AV_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function _avDiaSemana(iso) { const [y, m, d] = iso.split('-').map(Number); return _AV_SEM[new Date(y, m - 1, d).getDay()]; }
+function _avEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// Realça o termo buscado (ignorando acentos e maiúsculas)
+function _avRealce(txt, busca) {
+  const t = String(txt || '');
+  if (!busca) return _avEsc(t);
+  const n = normText(t);
+  if (n.length !== t.length) return _avEsc(t);
+  const i = n.indexOf(busca);
+  if (i < 0) return _avEsc(t);
+  return _avEsc(t.slice(0, i)) + '<mark>' + _avEsc(t.slice(i, i + busca.length)) + '</mark>' + _avEsc(t.slice(i + busca.length));
+}
+// Calcula o intervalo [ini, fim] do período escolhido
+function _avPeriodo() {
+  const hoje = today(), f = _avFiltro;
+  let ini = hoje, fim = hoje, rotulo = '', curto = '', aba = '';
+  if (f.modo === 'hoje') { rotulo = 'vencendo hoje'; curto = 'hoje'; aba = 'Hoje'; }
+  else if (f.modo === 'mes') {
+    const [y, m] = hoje.split('-').map(Number);
+    fim = _dataLocalISO(new Date(y, m, 0));
+    rotulo = 'até o fim do mês'; curto = 'este mês'; aba = 'Este mês';
+  } else if (f.modo === 'data') {
+    ini = fim = f.data || hoje;
+    rotulo = `em ${fmtDate(ini)}`; curto = `em ${_avFmtCurta(ini)}`; aba = _avFmtCurta(ini);
+  } else if (f.modo === 'intervalo') {
+    ini = f.de || f.ate || hoje; fim = f.ate || f.de || _avSomaDias(hoje, 7);
+    if (ini > fim) [ini, fim] = [fim, ini];
+    rotulo = `de ${fmtDate(ini)} a ${fmtDate(fim)}`; curto = `${_avFmtCurta(ini)}–${_avFmtCurta(fim)}`; aba = 'No período';
+  } else {
+    const n = parseInt(f.modo) || 7;
+    fim = _avSomaDias(hoje, n);
+    rotulo = `nos próximos ${n} dias`; curto = `${n} dias`; aba = `A vencer · ${n}d`;
+  }
+  const qtdDias = _avDias(fim) - _avDias(ini) + 1;
+  return { ini, fim, rotulo, curto, aba, qtdDias };
+}
 function _avDados() {
   // garante que as parcelas são recalculadas com os dados atuais
   if (typeof _parcCache !== 'undefined') _parcCache.ver = -1;
   const hoje = today();
-  const dias = parseInt((document.getElementById('av-dias') || {}).value) || 7;
-  const busca = normText((document.getElementById('av-busca') || {}).value || '');
-  const limite = (() => { const d = new Date(); d.setDate(d.getDate() + dias); return _dataLocalISO(d); })();
+  const per = _avPeriodo();
+  const busca = normText((document.getElementById('av-busca') || {}).value || '').trim();
   const filtra = l => busca ? l.filter(x => normText(x.nome + ' ' + (x.det || '')).includes(busca)) : l;
   const separa = lista => {
     lista = filtra(lista);
     return {
-      atrasadas: lista.filter(p => p.venc && p.venc < hoje).sort((a, b) => a.venc.localeCompare(b.venc)),
-      aVencer: lista.filter(p => p.venc && p.venc >= hoje && p.venc <= limite).sort((a, b) => a.venc.localeCompare(b.venc))
+      atrasadas: lista.filter(p => p.venc && p.venc < hoje),
+      aVencer: lista.filter(p => p.venc && p.venc >= per.ini && p.venc <= per.fim)
     };
   };
   const pagar = _avPode('apagar') ? separa(getParcelas(false).map(p => ({
@@ -20099,12 +20888,18 @@ function _avDados() {
     nome: getClienteNome(p.cliente) || '—',
     det: [p.totalParc > 1 ? `Parcela ${p.parcIdx}/${p.totalParc}` : '', p.prod ? getProdVendaNome(p.prod) : '', p.nf ? 'NF ' + p.nf : ''].filter(Boolean).join(' · ')
   }))) : null;
-  return { dias, pagar, receber };
+  return { per, busca, pagar, receber };
 }
 const _AV_ICO = {
-  ok:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>',
-  ed:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
+  ok:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  ed:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  alerta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  saldo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+  saida: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  entrada: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M16 17H7V8"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'
 };
 function _avAcao(acao, tipo, id, parc) {
   if (tipo === 'pagar') {
@@ -20118,17 +20913,94 @@ function _avAcao(acao, tipo, id, parc) {
   }
 }
 function _avSetAba(tipo, aba) { _avAba[tipo] = aba; renderAvisosVencimento(); }
+function _avSetOrd(tipo, k) {
+  const o = _avOrd[tipo];
+  if (o.k === k) o.dir = -o.dir; else { o.k = k; o.dir = k === 'valor' ? -1 : 1; }
+  renderAvisosVencimento();
+}
+// ── Controles do filtro de período ──
+function _avSetModo(modo) {
+  const f = _avFiltro, hoje = today();
+  f.modo = modo;
+  if (modo === 'data' && !f.data) f.data = hoje;
+  if (modo === 'intervalo') { if (!f.de) f.de = hoje; if (!f.ate) f.ate = _avSomaDias(f.de, 7); }
+  try { localStorage.setItem('av_filtro', JSON.stringify({ modo: (modo === 'data' || modo === 'intervalo') ? '7' : modo })); } catch (e) {}
+  _avSyncControles();
+  renderAvisosVencimento();
+  const foco = modo === 'data' ? 'av-data' : modo === 'intervalo' ? 'av-de' : '';
+  if (foco) { const el = document.getElementById(foco); if (el) setTimeout(() => { try { el.focus(); } catch (e) {} }, 30); }
+}
+function _avDataChange() {
+  const f = _avFiltro, g = id => (document.getElementById(id) || {}).value || '';
+  f.data = g('av-data'); f.de = g('av-de'); f.ate = g('av-ate');
+  const err = document.getElementById('av-erro');
+  if (err) err.textContent = '';
+  if (f.modo === 'intervalo' && f.de && f.ate && f.de > f.ate) {
+    [f.de, f.ate] = [f.ate, f.de];
+    if (err) err.textContent = 'Datas invertidas — ajustei a ordem.';
+    setTimeout(() => { const e = document.getElementById('av-erro'); if (e) e.textContent = ''; }, 2500);
+  }
+  _avSyncControles();
+  renderAvisosVencimento();
+}
+function _avSyncControles() {
+  const f = _avFiltro;
+  document.querySelectorAll('#av-seg button').forEach(b => b.classList.toggle('on', b.dataset.m === f.modo));
+  const dd = document.getElementById('av-datas-data'), di = document.getElementById('av-datas-int');
+  if (dd) dd.classList.toggle('show', f.modo === 'data');
+  if (di) di.classList.toggle('show', f.modo === 'intervalo');
+  const set = (id, v) => { const el = document.getElementById(id); if (el && el.value !== v) el.value = v || ''; };
+  set('av-data', f.data); set('av-de', f.de); set('av-ate', f.ate);
+}
+function _avBuscaInput() {
+  const box = document.getElementById('av-search-box'), inp = document.getElementById('av-busca');
+  if (box && inp) box.classList.toggle('has', !!inp.value);
+  renderAvisosVencimento();
+}
+function _avLimparBusca() {
+  const inp = document.getElementById('av-busca');
+  if (inp) { inp.value = ''; inp.focus(); }
+  _avBuscaInput();
+}
+// Exporta as parcelas filtradas (em atraso + período) para planilha CSV
+function _avExportarCSV() {
+  const d = _avUltimo;
+  if (!d) return;
+  const linhas = [['Tipo', 'Situação', 'Vencimento', 'Fornecedor/Cliente', 'Detalhe', 'Dias', 'Valor']];
+  const num = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+  const add = (tipo, grupo, lista) => lista.forEach(x => linhas.push([tipo, grupo, fmtDate(x.venc), x.nome, x.det || '', _avDias(x.venc), num(x.valor)]));
+  const per = d.per;
+  if (d.pagar) { add('A pagar', 'Em atraso', d.pagar.atrasadas); add('A pagar', 'Período ' + per.rotulo, d.pagar.aVencer); }
+  if (d.receber) { add('A receber', 'Em atraso', d.receber.atrasadas); add('A receber', 'Período ' + per.rotulo, d.receber.aVencer); }
+  if (linhas.length === 1) { const e = document.getElementById('av-erro'); if (e) { e.textContent = 'Nada para exportar com os filtros atuais.'; setTimeout(() => { e.textContent = ''; }, 2500); } return; }
+  const csv = '﻿' + linhas.map(l => l.map(c => { const s = String(c); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `avisos-vencimento_${per.ini}_a_${per.fim}.csv`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
 function renderAvisosVencimento() {
   const corpo = document.getElementById('av-corpo');
   if (!corpo) return null;
-  const { dias, pagar, receber } = _avDados();
+  _avSyncControles();
+  const dados = _avDados();
+  const { per, busca, pagar, receber } = dados;
   const soma = l => l.reduce((s, x) => s + x.valor, 0);
+  const ordena = (tipo, lista) => {
+    const o = _avOrd[tipo];
+    return lista.slice().sort((a, b) => (o.k === 'valor' ? (a.valor - b.valor) : a.venc.localeCompare(b.venc)) * o.dir || a.venc.localeCompare(b.venc));
+  };
+  [pagar, receber].forEach((d, i) => { if (d) { const t = i ? 'receber' : 'pagar'; d.atrasadas = ordena(t, d.atrasadas); d.aVencer = ordena(t, d.aVencer); } });
+  _avUltimo = dados;
   const pill = venc => {
     if (parseInt(venc.slice(0, 4)) > 2100 || parseInt(venc.slice(0, 4)) < 1990) return '<span class="av-pill inv" title="Verifique a data de vencimento deste lançamento">⚠ data inválida</span>';
     const d = _avDias(venc);
-    if (d < 0) return `<span class="av-pill atr">${-d} dia${d === -1 ? '' : 's'} em atraso</span>`;
+    if (d < 0) { const a = -d, c = a > 30 ? 'atr3' : a > 7 ? 'atr2' : 'atr'; return `<span class="av-pill ${c}">${a} dia${a === 1 ? '' : 's'} em atraso</span>`; }
     if (d === 0) return '<span class="av-pill hoje">vence hoje</span>';
-    return `<span class="av-pill ven">em ${d} dia${d === 1 ? '' : 's'}</span>`;
+    if (d === 1) return '<span class="av-pill hoje">vence amanhã</span>';
+    return `<span class="av-pill ven">em ${d} dias</span>`;
   };
   const acoes = x => {
     const a = `'${x.tipo}','${x.id}',${x.parc}`;
@@ -20139,32 +21011,62 @@ function renderAvisosVencimento() {
       <button class="av-btn del" onclick="_avAcao('del',${a})" title="Excluir lançamento">${_AV_ICO.del}</button>
     </div>`;
   };
-  const tabela = (lista, vazio) => lista.length
-    ? `<div class="av-lista"><table><thead><tr><th>Vencimento</th><th>${lista[0].tipo === 'pagar' ? 'Fornecedor' : 'Cliente'}</th><th>Situação</th><th class="r">Valor</th><th class="r">Ações</th></tr></thead><tbody>
-      ${lista.map(x => `<tr><td class="d">${fmtDate(x.venc)}</td><td class="n">${x.nome}${x.det ? `<small>${x.det}</small>` : ''}</td><td>${pill(x.venc)}</td><td class="v">${fmtBRL(x.valor)}</td><td>${acoes(x)}</td></tr>`).join('')}
+  const th = (tipo, k, txt, cls) => {
+    const o = _avOrd[tipo], on = o.k === k;
+    return `<th class="s ${cls || ''} ${on ? 'ativo' : ''}" onclick="_avSetOrd('${tipo}','${k}')" title="Ordenar por ${txt.toLowerCase()}">${txt}<span class="ar">${on ? (o.dir > 0 ? '▲' : '▼') : '▲▼'}</span></th>`;
+  };
+  const tabela = (tipo, lista, vazioT, vazio) => lista.length
+    ? `<div class="av-lista"><table>
+      <colgroup><col style="width:138px"><col><col style="width:122px"><col style="width:108px"></colgroup>
+      <thead><tr>${th(tipo, 'venc', 'Vencimento')}<th>${tipo === 'pagar' ? 'Fornecedor' : 'Cliente'}</th>${th(tipo, 'valor', 'Valor', 'r')}<th class="r">Ações</th></tr></thead><tbody>
+      ${lista.map(x => `<tr>
+        <td class="d"><div class="dt">${fmtDate(x.venc)}<em>${_avDiaSemana(x.venc)}</em></div>${pill(x.venc)}</td>
+        <td class="n" title="${_avEsc(x.nome + (x.det ? ' — ' + x.det : ''))}"><div class="nm">${_avRealce(x.nome, busca)}</div>${x.det ? `<small>${_avRealce(x.det, busca)}</small>` : ''}</td>
+        <td class="v">${fmtBRL(x.valor)}</td>
+        <td>${acoes(x)}</td></tr>`).join('')}
       </tbody></table></div>`
-    : `<div class="av-vazio"><b>✓</b>${vazio}</div>`;
-  const card = (tipo, titulo, cor, d) => {
+    : `<div class="av-vazio"><div class="vi">${_AV_ICO.ok}</div><div class="vt">${vazioT}</div>${vazio}</div>`;
+  const card = (tipo, titulo, cor, fundo, ico, d) => {
     const aba = _avAba[tipo];
     const lista = aba === 'atr' ? d.atrasadas : d.aVencer;
     const verbo = tipo === 'pagar' ? 'pagamento' : 'recebimento';
+    const filtroTxt = busca ? ' para a busca informada' : '';
     return `<div class="av-card">
-      <div class="av-card-h"><h3><i style="background:${cor}"></i>${titulo}</h3>
+      <div class="av-card-h"><h3><span class="dot" style="background:${fundo};color:${cor}">${ico}</span>${titulo}</h3>
         <div class="av-tabs">
           <button class="av-tab ${aba === 'atr' ? 'on' : ''}" onclick="_avSetAba('${tipo}','atr')">Em atraso<span class="n atr">${d.atrasadas.length}</span></button>
-          <button class="av-tab ${aba === 'ven' ? 'on' : ''}" onclick="_avSetAba('${tipo}','ven')">A vencer · ${dias}d<span class="n ven">${d.aVencer.length}</span></button>
+          <button class="av-tab ${aba === 'ven' ? 'on' : ''}" onclick="_avSetAba('${tipo}','ven')" title="Vencimentos ${per.rotulo}">${per.aba}<span class="n ven">${d.aVencer.length}</span></button>
         </div></div>
-      ${tabela(lista, aba === 'atr' ? `Nenhum ${verbo} em atraso.` : `Nenhum ${verbo} vencendo nos próximos ${dias} dias.`)}
-      <div class="av-tot"><span>${lista.length} parcela(s)</span><span>Total: <b>${fmtBRL(soma(lista))}</b></span></div>
+      ${tabela(tipo, lista, aba === 'atr' ? 'Tudo em dia' : 'Nada no período',
+        aba === 'atr' ? `Nenhum ${verbo} em atraso${filtroTxt}.` : `Nenhum ${verbo} com vencimento ${per.rotulo}${filtroTxt}.`)}
+      <div class="av-tot"><span>${lista.length} parcela${lista.length === 1 ? '' : 's'}</span><span>Total<b>${fmtBRL(soma(lista))}</b></span></div>
     </div>`;
   };
-  const kpi = (cls, lbl, lista) => `<div class="av-kpi ${cls}"><div class="lbl">${lbl}</div><div class="val">${fmtBRL(soma(lista))}</div><div class="qtd">${lista.length} parcela(s)</div></div>`;
+  const kpi = (tipo, aba, cls, lbl, lista) => {
+    const sel = _avAba[tipo] === aba ? ' sel' : '';
+    let extra = '';
+    if (lista.length && aba === 'atr') { const m = Math.max(...lista.map(x => -_avDias(x.venc))); extra = ` · maior atraso <b>${m}d</b>`; }
+    if (lista.length && aba === 'ven') { const p = lista.reduce((a, x) => x.venc < a ? x.venc : a, lista[0].venc); extra = ` · 1º em <b>${_avFmtCurta(p)}</b>`; }
+    return `<button type="button" class="av-kpi ${cls}${sel}" onclick="_avSetAba('${tipo}','${aba}')" title="Mostrar na lista">
+      <span class="ic">${aba === 'atr' ? _AV_ICO.alerta : _AV_ICO.relogio}</span>
+      <span class="tx"><span class="lbl">${lbl}</span><span class="val">${fmtBRL(soma(lista))}</span><span class="qtd">${lista.length} parcela${lista.length === 1 ? '' : 's'}${extra}</span></span>
+    </button>`;
+  };
   const kpis = [], cols = [];
-  if (pagar) { kpis.push(kpi('atr', 'A pagar · em atraso', pagar.atrasadas), kpi('ven', `A pagar · próximos ${dias} dias`, pagar.aVencer)); cols.push(card('pagar', 'Contas a Pagar', '#dc2626', pagar)); }
-  if (receber) { kpis.push(kpi('atr', 'A receber · em atraso', receber.atrasadas), kpi('ven', `A receber · próximos ${dias} dias`, receber.aVencer)); cols.push(card('receber', 'Contas a Receber', '#16a34a', receber)); }
+  if (pagar) { kpis.push(kpi('pagar', 'atr', 'atr', 'A pagar · em atraso', pagar.atrasadas), kpi('pagar', 'ven', 'ven', `A pagar · ${per.curto}`, pagar.aVencer)); cols.push(card('pagar', 'Contas a Pagar', '#dc2626', '#fef2f2', _AV_ICO.saida, pagar)); }
+  if (receber) { kpis.push(kpi('receber', 'atr', 'atr', 'A receber · em atraso', receber.atrasadas), kpi('receber', 'ven', 'ven', `A receber · ${per.curto}`, receber.aVencer)); cols.push(card('receber', 'Contas a Receber', '#16a34a', '#f0fdf4', _AV_ICO.entrada, receber)); }
+  if (pagar && receber) {
+    const s = soma(receber.aVencer) - soma(pagar.aVencer);
+    kpis.push(`<div class="av-kpi saldo" title="A receber menos a pagar no período escolhido (não inclui atrasados)">
+      <span class="ic">${_AV_ICO.saldo}</span>
+      <span class="tx"><span class="lbl">Saldo previsto</span><span class="val ${s >= 0 ? 'pos' : 'neg'}">${s < 0 ? '− ' : ''}${fmtBRL(Math.abs(s))}</span><span class="qtd">${s >= 0 ? 'sobra' : 'falta'} · ${per.curto}</span></span>
+    </div>`);
+  }
   corpo.innerHTML = cols.length
-    ? `<div class="av-kpis" style="grid-template-columns:repeat(${kpis.length},1fr)">${kpis.join('')}</div><div class="av-cols" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.join('')}</div>`
+    ? `<div class="av-kpis" style="grid-template-columns:repeat(${kpis.length},minmax(0,1fr))">${kpis.join('')}</div><div class="av-cols" style="grid-template-columns:repeat(${cols.length},minmax(0,1fr))">${cols.join('')}</div>`
     : '<div class="av-vazio">Seu usuário não tem acesso a Contas a Pagar nem a Contas a Receber.</div>';
+  const chip = document.getElementById('av-chip-per');
+  if (chip) { chip.style.display = (_avFiltro.modo === 'data' || _avFiltro.modo === 'intervalo') ? 'none' : ''; chip.title = per.ini === per.fim ? fmtDate(per.ini) : `${fmtDate(per.ini)} a ${fmtDate(per.fim)}`; chip.innerHTML = `${_AV_ICO.cal}${per.ini === per.fim ? `<b>${fmtDate(per.ini)}</b>` : `<b>${_avFmtCurta(per.ini)}</b> → <b>${fmtDate(per.fim)}</b>`}<span style="color:#94a3b8">· ${per.qtdDias}d</span>`; }
   const sub = document.getElementById('av-sub');
   if (sub) { const [y, m, d] = today().split('-'); sub.textContent = `Posição em ${d}/${m}/${y}` + (typeof empresaAtual === 'function' && empresaAtual() && typeof empresaNome === 'function' ? ' · ' + empresaNome(empresaAtual()) : ''); }
   const bp = document.getElementById('av-btn-pagar'), br = document.getElementById('av-btn-receber');
@@ -20260,6 +21162,7 @@ async function initApp() {
   aplicarFiltrosPadraoMesAno();
   applyNavPermissions();
   iniciarMonitorAprov();
+  iniciarPrintsBancos();   // print diário da tela Bancos / Caixas (padrão 07:00)
   setTimeout(abrirAvisosAoEntrar, 800);
   // Backup automático diário: roda em segundo plano, sem travar a tela
   // nem avisar o usuário; só baixa algo se ainda não tiver rodado hoje.
